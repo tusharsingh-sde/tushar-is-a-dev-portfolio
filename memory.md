@@ -207,6 +207,7 @@
 - **Terminal Config (`content/eggs.ts`):**
   - `whoami`: `tushar singh`
   - Boot prompt: `tushar-sde 1.0 — type 'help' for commands`
+- **Portfolio Repository:** `https://github.com/tusharsingh-sde/tushar-is-a-dev-portfolio` (branch: `main`)
 - **Default Theme Preference:** Warm off-white / Neobrutalist (`cream` or `paper` / `matcha` accent)
 - **Front Page Headlines (`content/data/site.json`):**
   - Hero Display: `TUSHAR SINGH`
