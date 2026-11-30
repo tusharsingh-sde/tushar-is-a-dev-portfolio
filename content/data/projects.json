@@ -1,153 +1,295 @@
 [
   {
-    "slug": "holt",
-    "name": "Holt",
-    "tagline": "Will this repo merge your PR?",
-    "year": 2026,
-    "kind": "Product",
-    "lede": "Find open source projects that will actually merge your first PR",
-    "highlights": [
-      "Built an open source tool that analyses GitHub PR history to predict whether repositories welcome outside contributors.",
-      "Achieved an MCC of **0.61–0.63**, outperforming a single prompt LLM baseline (0.32) custom benchmark.",
-      "Analysed **10,000+** repositories and generated **12,600+** reports in production.",
-      "Shipped a Next.js web app, FastAPI backend, browser extension, and Python CLI/TUI."
-    ],
-    "stack": [
-      "Python",
-      "FastAPI",
-      "Next.js",
-      "TypeScript",
-      "PostgreSQL",
-      "Redis"
-    ],
-    "award": "Most Useful Real World Workflow Award",
-    "links": [
-      {
-        "label": "Site",
-        "href": "https://githolt.com"
-      },
-      {
-        "label": "Github",
-        "href": "https://github.com/holt-oss/holt"
-      }
-    ],
-    "images": [
-      "/work/screenshot-from-2026-10-12-01-15-50-1.png",
-      "/work/screenshot-from-2026-10-12-01-16-37-1.png",
-      "/work/screenshot-from-2026-10-12-01-16-57-1.png"
-    ]
-  },
-  {
-    "slug": "sop-opera",
-    "name": "SOP Opera",
-    "tagline": "Agentic industrial safety intelligence",
+    "slug": "savageops",
+    "name": "SavageOps",
+    "tagline": "Multi-agent AI DevOps & SRE incident auto-remediation",
     "year": 2026,
     "kind": "System",
-    "meta": "2026 · System · NextJS, FastAPI, LangGraph, pgvector",
-    "award": "Winner — Economic Times 2.0 Hackathon",
-    "lede": "A compound risk engine that catches the hazard no single sensor is looking for.",
+    "tag": "Flagship",
+    "meta": "2026 · Multi-Agent SRE · Python, FastAPI, LangGraph, Supabase, Grafana",
+    "award": "4-Agent LangGraph SRE · 122+ Tests · 3 Providers Failover",
+    "lede": "An on-call auto-remediation system that triages Grafana/Loki alert webhooks, conducts automated root-cause analysis, roasts offending code, and opens AST/Ruff-validated pull requests.",
     "highlights": [
-      "Fuses gas readings, work permits, isolation state and worker location into **hazard pathways** — the danger that only exists when four boring facts line up.",
-      "Cut the false negative rate from **44.5% to 0%** across 593 statutorily labelled cases, and alarms **28 minutes** before a conventional single sensor threshold fires.",
-      "**LangGraph** multi agent assessment pipeline with conditional agent fan-out and hybrid pgvector/SQL retrieval over a clause level regulatory corpus.",
-      "The risk verdict stays **fully deterministic**, and every generated citation is validated against the evidence it was retrieved from — no confidently invented regulations.",
-      "Durable Postgres job queue plus a non-blocking **WebSocket** layer with per client backpressure, so a slow browser never stalls the pipeline.",
-      "Hash chained, **tamper evident audit trail**: edit or reorder a recorded safety decision and the verification endpoint names the exact sequence where it happened."
+      "Orchestrates a **4-agent pipeline** in LangGraph (Sentinel Ingestion, Triage, Analyst, Fixer) with 2 human approval gates before code ships.",
+      "Sentinel verifies **SHA-256 signatures** on Grafana webhooks, debounces firing alert groups, and enforces semaphore concurrency control.",
+      "Analyst performs **root-cause analysis** and git blame tracing with invariant checks, proposing fast and permanent remediations.",
+      "Fixer drafts syntax-checked patches, runs **AST parsing + Ruff lint**, opens GitHub PRs, and triggers a **self-healing CI retry loop** on test failures.",
+      "Comprehensive test suite of **122+ Pytest tests** across 20 modules with multi-provider LLM failover across Gemini, Groq, and OpenRouter."
     ],
     "stack": [
       "Python",
-      "TypeScript",
       "FastAPI",
       "LangGraph",
-      "PostgreSQL",
-      "Next.js",
+      "Supabase",
+      "Grafana",
+      "Loki",
+      "Prometheus",
       "Docker"
     ],
     "images": [
-      "/work/sop-opera-1.webp",
-      "/work/sop-opera-2.webp",
-      "/work/sop-opera-3.webp"
+      "/work/savageops-1.jpeg",
+      "/work/savageops-2.jpeg",
+      "/work/savageops-3.jpeg",
+      "/work/savageops-4.jpeg"
     ],
     "links": [
       {
-        "label": "Demo",
-        "href": "https://sop-opera.vercel.app"
-      },
-      {
         "label": "Repo",
-        "href": "https://github.com/aahil-khan/SOP-Opera"
+        "href": "https://github.com/tusharsingh-sde/SavageOps"
       }
     ]
   },
   {
-    "slug": "flowsync",
-    "name": "FlowSync AI",
-    "tagline": "Project memory for coding agents, over MCP",
-    "year": 2025,
-    "kind": "System",
-    "meta": "2025 · System · TypeScript, Python, AWS",
-    "lede": "Persistent memory for coding agents, so they stop re-learning your codebase every session.",
+    "slug": "jurixai",
+    "name": "JurixAI",
+    "tagline": "Statute-grounded Indian legal intelligence & OCR",
+    "year": 2026,
+    "kind": "Product",
+    "tag": "Flagship",
+    "meta": "2026 · Legal RAG · FastAPI, ChromaDB, LangChain, Gemini API, React 19",
+    "award": "19 Statutes · 6,994 Vectors · 37 Tests",
+    "lede": "A statute-grounded legal intelligence assistant for Indian law covering 19 bare acts with OCR document review, trilingual outputs, and OAuth2 PKCE auth.",
     "highlights": [
-      "Gives coding agents durable project context via the **Model Context Protocol**.",
-      "A **VS Code extension** and MCP server for context logging, project search, recent changes and branch-aware RAG retrieval.",
-      "Event-driven async **AWS pipeline** that reads git diffs with Bedrock models and pulls out the decisions, risks and tasks hiding in them.",
-      "Branch-aware RAG with DynamoDB caching: **1.26s** median push-to-search latency, **1.60s** p95."
+      "Grounded in **6,994 semantic chunks** across 19 Indian statutes (BNS 2023, BNSS Sec. 173, BSA 2023, IT Act 2000, Consumer Protection Act) indexed in ChromaDB.",
+      "Reviews scanned FIRs, notices, and agreements using **Tesseract OCR** with automatic fallback for English and Hindi text.",
+      "Generates empathetic, citizen-level advice in **English, Hindi (Devanagari), and Hinglish** with structured exit strategies.",
+      "Input-token optimization with **smart small-talk RAG bypass** (<500 char prompt) and bounded history windows to keep API costs predictable.",
+      "Production security with global daily kill-switch, per-IP guest rate limits, magic-byte upload validation, and decompression bomb protection."
     ],
     "stack": [
-      "TypeScript",
-      "Python",
-      "AWS",
-      "DynamoDB",
-      "S3"
+      "FastAPI",
+      "ChromaDB",
+      "LangChain",
+      "Gemini API",
+      "React",
+      "Tesseract OCR",
+      "Supabase",
+      "Azure Container Apps",
+      "Vercel"
     ],
     "images": [
-      "/work/flowsync-1.png",
-      "/work/flowsync-2.png"
+      "/work/jurixai-1.png",
+      "/work/jurixai-2.png",
+      "/work/jurixai-3.png"
     ],
     "links": [
       {
         "label": "Demo",
-        "href": "https://flowsync.aahil-khan.xyz/"
+        "href": "https://jurix-ai.vercel.app"
       },
       {
         "label": "Repo",
-        "href": "https://github.com/anoushkawasthi/flowsync"
+        "href": "https://github.com/tusharsingh-sde/JurixAI"
       }
     ]
   },
   {
-    "slug": "konta",
-    "name": "Konta",
-    "tagline": "Local-first context aware browsing",
-    "year": 2025,
+    "slug": "roadguard-ai",
+    "name": "RoadGuard AI",
+    "tagline": "Real-time pothole detection & automated maintenance reporting",
+    "year": 2026,
     "kind": "Product",
     "tag": "Award",
-    "award": "Winner — Samsung PRISM Web Agent Hackathon",
-    "meta": "2025 · Product · Local-first",
-    "lede": "A Chrome extension that turns your browsing into a private, on-device knowledge base.",
+    "meta": "2026 · Computer Vision · YOLOv11, ByteTrack, FastAPI, WebSockets, Next.js",
+    "award": "Finalist — Smart India Hackathon 2026",
+    "lede": "Sub-second live video inference on serverless CPU for pothole detection, severity classification, and automated maintenance dispatch.",
     "highlights": [
-      "**Local-first**: nothing ever leaves the machine. The semantic embeddings run on-device.",
-      "Multi-stage retrieval pipeline for private, low-latency search.",
-      "**Knowledge graph** linking pages by semantic, temporal and contextual relationships.",
-      "Sessionization with context-boundary detection, so your tax admin and your holiday research never end up in the same context."
+      "Engineered for **< 1s live inference latency** on scale-to-zero serverless CPU container infrastructure.",
+      "Solves MJPEG buffer bloat via **ZeroBufferFrameGrabber**, draining camera frames continuously and streaming ~15 FPS WebSockets.",
+      "Pairs custom-trained **YOLOv11 with ByteTrack** at imgsz=416 behind an inference semaphore to eliminate duplicate detections.",
+      "Automatically compiles sharp context crops into a **PDF maintenance report** dispatched via Gmail SMTP upon session completion."
     ],
     "stack": [
-      "React",
-      "TypeScript"
-    ],
-    "images": [
-      "/work/konta-3.webp",
-      "/work/konta-2.webp",
-      "/work/konta-1.webp"
+      "YOLOv11",
+      "ByteTrack",
+      "FastAPI",
+      "Next.js",
+      "TypeScript",
+      "Supabase",
+      "Azure Container Apps"
     ],
     "links": [
       {
-        "label": "Releases",
-        "href": "https://github.com/konta-oss/konta/releases"
+        "label": "Demo",
+        "href": "https://road-guard-ai-lake.vercel.app"
       },
       {
         "label": "Repo",
-        "href": "https://github.com/konta-oss/konta"
+        "href": "https://github.com/tusharsingh-sde/RoadGuardAI"
+      }
+    ]
+  },
+  {
+    "slug": "tars",
+    "name": "TARS",
+    "tagline": "Voice-first multilingual order capture agent for FMCG field sales",
+    "year": 2026,
+    "kind": "System",
+    "tag": "Flagship",
+    "meta": "2026 · Voice Agent · Gemini Live, FastAPI, WebSockets, SSE, SQLAlchemy",
+    "award": "Built for Google Gemini Hackathon · 191 Tests",
+    "lede": "Voice-driven order capture for 12M+ Indian kirana retail stores in Hinglish, Tanglish, and Marathi using Gemini Live bidirectional PCM audio.",
+    "highlights": [
+      "Treats **Gemini Live as an untrusted intent parser**; all mutations pass through a deterministic rules firewall with zero direct LLM-to-ERP writes.",
+      "Exact **integer paise arithmetic** across all pricing, schemes, stock, and credit evaluations—no floats for money.",
+      "Requires a **verified spoken confirmation** ('haan' / 'confirm') following an audio read-back before committing orders to ERP.",
+      "Phonetic FMCG catalog matching using **RapidFuzz** token_set_ratio with winner-gap confidence scoring for multi-dialect speech.",
+      "Comprehensive test suite of **184 backend pytest tests** plus 7 frontend tests with 31 source files verified under strict mypy."
+    ],
+    "stack": [
+      "Gemini Live",
+      "FastAPI",
+      "SQLAlchemy 2.0",
+      "React",
+      "TypeScript",
+      "PWA"
+    ],
+    "links": [
+      {
+        "label": "Repo",
+        "href": "https://github.com/tusharsingh-sde"
+      }
+    ]
+  },
+  {
+    "slug": "cloudmask-ai",
+    "name": "CloudMask AI",
+    "tagline": "Multispectral satellite cloud segmentation workbench",
+    "year": 2026,
+    "kind": "Research",
+    "meta": "2026 · Geospatial AI · PyTorch, U-Net, FastAPI, React, Three.js, Docker",
+    "award": "0.38% Snow False-Positive Rate",
+    "lede": "4-band Landsat 8 cloud segmentation separating reflective snow/ice from clouds using near-infrared spectrometry.",
+    "highlights": [
+      "Ingests **4 synchronized 16-bit Landsat 8 bands** (RGB + B05 Near-Infrared) to eliminate snow/cloud false positives (0.38% FP).",
+      "PyTorch **4-channel U-Net** CPU inference with safe weights_only loading and radiometric normalization in memory.",
+      "Interactive mission control UI with **Three.js Earth globe**, split-curtain slider compare, 2x2 quad grid, and zero-disk in-memory rendering.",
+      "Production deployment on **Azure Container Apps** with scale-to-zero compute."
+    ],
+    "stack": [
+      "PyTorch",
+      "U-Net",
+      "FastAPI",
+      "React",
+      "Three.js",
+      "Docker",
+      "Nginx",
+      "Azure Container Apps",
+      "Vercel"
+    ],
+    "links": [
+      {
+        "label": "Demo",
+        "href": "https://cloud-mask-ai.vercel.app"
+      },
+      {
+        "label": "Repo",
+        "href": "https://github.com/tusharsingh-sde/CloudMask-AI"
+      }
+    ]
+  },
+  {
+    "slug": "wastevisor",
+    "name": "WasteVisor",
+    "tagline": "Guest-first AI household waste advisor",
+    "year": 2026,
+    "kind": "Product",
+    "meta": "2026 · Full-Stack AI · Next.js, FastAPI, Gemini Vision, Groq API, Neon PostgreSQL",
+    "award": "109 Tests + Evals Harness",
+    "lede": "Know before you throw: camera scanning for deterministic reuse, repair, resale, compost, and safe disposal guidance.",
+    "highlights": [
+      "Combines **Gemini Vision** condition identification with a deterministic YAML ranking and impact engine.",
+      "Generates step-by-step DIY execution kits using **Groq API** with tight token budgets.",
+      "Guest-first architecture with **stateless Neon Better Auth (EdDSA/JWKS)** and atomic guest session claiming upon login.",
+      "Evaluated against regression benchmarks with **109 unit and integration tests**."
+    ],
+    "stack": [
+      "Next.js",
+      "TypeScript",
+      "FastAPI",
+      "Gemini API",
+      "Groq API",
+      "Neon PostgreSQL",
+      "Tailwind CSS",
+      "Azure Container Apps"
+    ],
+    "links": [
+      {
+        "label": "Demo",
+        "href": "https://wastevisor.vercel.app"
+      },
+      {
+        "label": "Repo",
+        "href": "https://github.com/tusharsingh-sde/WasteVisor"
+      }
+    ]
+  },
+  {
+    "slug": "hazardlens",
+    "name": "HazardLens",
+    "tagline": "Enterprise NVR & real-time threat detection console",
+    "year": 2026,
+    "kind": "System",
+    "tag": "Award",
+    "meta": "2026 · Edge AI · YOLOv8, OpenCV, Streamlit, Nginx, Edge-TTS, Docker",
+    "award": "Finalist — Microsoft Build With Bharat 1.0",
+    "lede": "Enterprise NVR console pairing dual YOLOv8 fire/smoke and crowd surge detection with decoupled native MJPEG streaming.",
+    "highlights": [
+      "Decouples **native MJPEG streaming (12-15 FPS)** from Streamlit via a single-port Nginx reverse proxy.",
+      "Runs dual YOLOv8 models concurrently on CPU for **fire/smoke detection** (conf >= 0.85) and crowd density tracking.",
+      "Zero-buffer FFmpeg ingestion connecting live phone cameras through **Cloudflare quick tunnels**.",
+      "Dispatches **Hindi neural voice alerts** via Edge-TTS and instant incident notifications via Resend email."
+    ],
+    "stack": [
+      "YOLOv8",
+      "OpenCV",
+      "Streamlit",
+      "Nginx",
+      "Edge-TTS",
+      "Resend",
+      "Docker",
+      "Azure Container Apps",
+      "Pytest"
+    ],
+    "links": [
+      {
+        "label": "Demo",
+        "href": "https://hazardlens.agreeablesky-0ffa5750.centralindia.azurecontainerapps.io"
+      },
+      {
+        "label": "Repo",
+        "href": "https://github.com/tusharsingh-sde/HazardLens"
+      }
+    ]
+  },
+  {
+    "slug": "ase-antriksha",
+    "name": "Antriksha Search Engine",
+    "tagline": "Cross-modal satellite image retrieval with RemoteCLIP & FAISS",
+    "year": 2026,
+    "kind": "Research",
+    "tag": "Award",
+    "meta": "2026 · Geospatial Search · RemoteCLIP, FAISS, PyTorch, Streamlit",
+    "award": "Round 1 Completed — ISRO Bharatiya Antariksh Hackathon 2026",
+    "lede": "Cross-modal satellite image retrieval across 16,000+ SAR and Optical satellite images using natural language text or image queries.",
+    "highlights": [
+      "Embeds queries and gallery images into a shared **512-D vector space** using RemoteCLIP (ViT-B/32) fine-tuned for remote sensing.",
+      "Sub-100ms nearest neighbor search across **16,000+ satellite images** using FAISS IndexFlatL2.",
+      "Bifurcated routing layer separating SAR and Optical indexes to **eliminate modality collapse** in cross-sensor retrieval.",
+      "Interactive Streamlit console with CSV mission report export and sub-100ms query latency."
+    ],
+    "stack": [
+      "RemoteCLIP",
+      "OpenAI CLIP",
+      "FAISS",
+      "PyTorch",
+      "Streamlit",
+      "Python"
+    ],
+    "links": [
+      {
+        "label": "Repo",
+        "href": "https://github.com/tusharsingh-sde/ASE-Antrikhsa-Search-Engine"
       }
     ]
   }

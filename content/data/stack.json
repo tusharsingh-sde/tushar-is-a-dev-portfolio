@@ -13,19 +13,27 @@
       {
         "name": "JavaScript",
         "logo": "/logos/javascript-original.svg"
+      },
+      {
+        "name": "Java",
+        "logo": "/logos/java-original.svg"
       }
     ]
   },
   {
-    "label": "Frameworks",
+    "label": "Frameworks & Web",
     "tools": [
       {
-        "name": "React",
-        "logo": "/logos/react-original.svg"
+        "name": "FastAPI",
+        "logo": "/logos/FastAPI.svg"
       },
       {
         "name": "Next.js",
         "logo": "/logos/nextjs-original.svg"
+      },
+      {
+        "name": "React",
+        "logo": "/logos/react-original.svg"
       },
       {
         "name": "Node.js",
@@ -36,29 +44,106 @@
         "logo": "/logos/express-original.svg"
       },
       {
-        "name": "FastAPI",
-        "logo": "/logos/FastAPI.svg"
+        "name": "Three.js"
+      },
+      {
+        "name": "Tailwind CSS",
+        "logo": "/logos/tailwindcss-original.svg"
+      },
+      {
+        "name": "Streamlit"
+      },
+      {
+        "name": "PWA"
       }
     ]
   },
   {
-    "label": "Databases",
+    "label": "AI, RAG & Vision",
+    "tools": [
+      {
+        "name": "PyTorch"
+      },
+      {
+        "name": "LangGraph"
+      },
+      {
+        "name": "LangChain",
+        "logo": "/logos/langchain.png"
+      },
+      {
+        "name": "Gemini Live"
+      },
+      {
+        "name": "Gemini API"
+      },
+      {
+        "name": "Groq API"
+      },
+      {
+        "name": "YOLOv11"
+      },
+      {
+        "name": "YOLOv8"
+      },
+      {
+        "name": "ByteTrack"
+      },
+      {
+        "name": "U-Net"
+      },
+      {
+        "name": "RemoteCLIP"
+      },
+      {
+        "name": "OpenAI CLIP",
+        "logo": "/logos/openai.png"
+      },
+      {
+        "name": "OpenCV"
+      },
+      {
+        "name": "Tesseract OCR"
+      },
+      {
+        "name": "Edge-TTS"
+      }
+    ]
+  },
+  {
+    "label": "Databases & Vector Stores",
     "tools": [
       {
         "name": "PostgreSQL",
         "logo": "/logos/postgresql-original.svg"
       },
       {
-        "name": "MySQL",
-        "logo": "/logos/mysql-original.svg"
+        "name": "Supabase"
+      },
+      {
+        "name": "Neon PostgreSQL"
+      },
+      {
+        "name": "ChromaDB"
+      },
+      {
+        "name": "FAISS"
       },
       {
         "name": "Redis",
         "logo": "/logos/redis-original.svg"
       },
       {
-        "name": "DynamoDB",
-        "logo": "/logos/amazonwebservices-original-wordmark.svg"
+        "name": "MySQL",
+        "logo": "/logos/mysql-original.svg"
+      },
+      {
+        "name": "SQLite",
+        "logo": "/logos/sqlite-original.svg"
+      },
+      {
+        "name": "SQLAlchemy 2.0",
+        "logo": "/logos/sqlalchemy-original.svg"
       },
       {
         "name": "Prisma",
@@ -67,15 +152,24 @@
     ]
   },
   {
-    "label": "Cloud & DevOps",
+    "label": "Cloud & Infra",
     "tools": [
-      {
-        "name": "AWS",
-        "logo": "/logos/amazonwebservices-original-wordmark.svg"
-      },
       {
         "name": "Docker",
         "logo": "/logos/docker-original.svg"
+      },
+      {
+        "name": "Azure Container Apps"
+      },
+      {
+        "name": "Google Cloud Run"
+      },
+      {
+        "name": "Vercel",
+        "logo": "/logos/vercel-original.svg"
+      },
+      {
+        "name": "Nginx"
       },
       {
         "name": "Git",
@@ -86,41 +180,31 @@
         "logo": "/logos/github-original.svg"
       },
       {
-        "name": "S3",
-        "logo": "/logos/amazonwebservices-original-wordmark.svg"
+        "name": "Grafana"
+      },
+      {
+        "name": "Loki"
+      },
+      {
+        "name": "Prometheus"
+      },
+      {
+        "name": "Resend"
       }
     ]
   },
   {
-    "label": "AI/ML",
+    "label": "Testing & Typing",
     "tools": [
       {
-        "name": "LLM APIs"
-      },
-      {
-        "name": "LangGraph"
-      },
-      {
-        "name": "RAG pipelines"
-      },
-      {
-        "name": "Vector embeddings"
-      },
-      {
-        "name": "Semantic search"
-      }
-    ]
-  },
-  {
-    "label": "Testing",
-    "tools": [
-      {
-        "name": "Jest",
-        "logo": "/logos/jest-plain.svg"
+        "name": "Pytest"
       },
       {
         "name": "Vitest",
         "logo": "/logos/Vitest.svg"
+      },
+      {
+        "name": "Mypy"
       }
     ]
   }

@@ -6,7 +6,6 @@ import {
   education,
   headlineStats,
   jobs,
-  posts,
   profile,
   projects,
   site,
@@ -17,6 +16,7 @@ import { JobCard } from '@/components/site/job-card'
 import { NavDrawer } from '@/components/site/nav-drawer'
 import { Portrait } from '@/components/site/portrait'
 import { ThemeToggle } from '@/components/site/theme-toggle'
+import { WorkCases } from '@/components/site/work-cases'
 import { labPublic } from '@/lib/lab/doors'
 import { portraitEggOn } from '@/lib/portrait-egg'
 
@@ -283,8 +283,6 @@ export function Experience() {
 }
 
 export function Work() {
-  const ordered = [...projects].sort((a, b) => b.year - a.year)
-
   return (
     <section className="work" id="work">
       <div className="wrap">
@@ -294,51 +292,7 @@ export function Work() {
           <p>{site.work.lede}</p>
         </div>
 
-        <div className="cases">
-          {ordered.map((p, i) => (
-            <article className="case reveal" key={p.slug}>
-              {/*
-                aria-hidden + tabindex -1: the picture is decorative here because the "Read the
-                write-up" link below goes to the same place. Two tab stops to one destination is
-                noise for a keyboard or screen-reader user.
-              */}
-              <Link
-                className={`case__shot${p.images?.length ? '' : ' case__shot--none'}`}
-                href={`/work/${p.slug}`}
-                data-case-shot
-                tabIndex={-1}
-                aria-hidden
-              >
-                {p.images?.length ? (
-                  /* eslint-disable-next-line @next/next/no-img-element -- static asset, letterboxed into a fixed 16:10 frame */
-                  <img src={p.images[0]} alt="" loading="lazy" />
-                ) : (
-                  <span>{p.name}</span>
-                )}
-              </Link>
-
-              <div className="case__body">
-                <p className="case__no">
-                  {String(i + 1).padStart(2, '0')} / {p.year} · {p.kind}
-                </p>
-                <h3>{p.name}</h3>
-                <p className="case__tag">{p.tagline}</p>
-                <p className="case__lede">{p.lede}</p>
-                {p.award ? <p className="case__award">🏆 {p.award}</p> : null}
-                <div className="s-chips">
-                  {p.stack.slice(0, 4).map((s) => (
-                    <span className="s-chip" key={s}>
-                      {s}
-                    </span>
-                  ))}
-                </div>
-                <Link className="case__go" href={`/work/${p.slug}`}>
-                  {site.work.readMore} <span aria-hidden>→</span>
-                </Link>
-              </div>
-            </article>
-          ))}
-        </div>
+        <WorkCases projects={projects} readMoreText={site.work.readMore} />
 
         <Contributions />
       </div>
@@ -355,7 +309,7 @@ export function Credentials() {
           <h2>{site.credentials.title}</h2>
         </div>
         <div className="creds">
-          <div className="cred reveal">
+          <div className="cred cred--education reveal">
             <h3>{site.credentials.education}</h3>
             <ul>
               {education.map((e) => (
@@ -368,7 +322,7 @@ export function Credentials() {
             </ul>
           </div>
 
-          <div className="cred reveal">
+          <div className="cred cred--awards reveal">
             <h3>{site.credentials.awards}</h3>
             <ul>
               {awards.map((a) => (
@@ -377,24 +331,6 @@ export function Credentials() {
                   <span>{a.event}</span>
                 </li>
               ))}
-            </ul>
-          </div>
-
-          <div className="cred reveal">
-            <h3>{site.credentials.writing}</h3>
-            <ul>
-              {[...posts]
-                .sort((a, b) => b.year - a.year)
-                .map((p) => (
-                  <li key={p.slug}>
-                    <a href={p.href} target="_blank" rel="noopener noreferrer">
-                      <b>{p.title}</b>
-                      <span>
-                        {p.blurb} · {p.readingTime} · {p.year}
-                      </span>
-                    </a>
-                  </li>
-                ))}
             </ul>
           </div>
         </div>

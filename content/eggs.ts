@@ -18,7 +18,7 @@ export const deepSpace = {
 } as const
 
 export const terminal = {
-  boot: 'canvas 1.0 — type `help` for commands',
+  boot: 'tushar-sde 1.0 — type `help` for commands',
   prompt: '$',
   unknown: (cmd: string) => `${cmd}: command not found`,
   help: [
@@ -31,7 +31,7 @@ export const terminal = {
     'sudo              no',
     'clear             wipe the scrollback',
   ],
-  whoami: 'aahil khan',
+  whoami: 'tushar singh',
   sudo: 'nice try',
   cleared: '',
   themeUsage: 'usage: theme <name> · try `theme list`',

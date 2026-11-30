@@ -23,7 +23,7 @@ import profileData from '../../content/data/profile.json' with { type: 'json' }
 import projectsData from '../../content/data/projects.json' with { type: 'json' }
 import siteData from '../../content/data/site.json' with { type: 'json' }
 import stackData from '../../content/data/stack.json' with { type: 'json' }
-import writingData from '../../content/data/writing.json' with { type: 'json' }
+import type { Profile, Project } from '../../content/types.ts'
 import { mobile } from '../../content/mobile.ts'
 import { SITE_URL } from '../site.ts'
 import * as active from './content.ts'
@@ -51,9 +51,9 @@ import { labListed, labPublic } from './visibility.ts'
 
 type Copy = Record<string, string>
 
-const profile = profileData.profile
+const profile = profileData.profile as unknown as Profile
 const site = siteData
-const projects = [...projectsData].sort((a, b) => b.year - a.year)
+const projects = ([...projectsData].sort((a, b) => b.year - a.year) as unknown) as Project[]
 const { jobs, education, awards } = experienceData
 
 const activeLab: LabApi = active
@@ -100,8 +100,6 @@ function homeTwin(copy: Copy): string {
     list(education.map((e) => `**${e.degree}**, ${e.institution}. ${e.detail}`)),
     `### ${site.credentials.awards}`,
     list(awards.map((a) => `**${a.title}**, ${a.event}`)),
-    `### ${site.credentials.writing}`,
-    list([...writingData].sort((a, b) => b.year - a.year).map((p) => `[${p.title}](${p.href}): ${p.blurb} · ${p.readingTime} · ${p.year}`)),
     `## ${site.closer.title.replace(/\n/g, ' ')}`,
     site.closer.body,
     list([
@@ -274,11 +272,11 @@ function entryTwin(api: LabApi, copy: Copy, e: Entry): string {
     keyLine && `**${plainInline(keyLine)}**`,
     leadIntro,
     build &&
-      list(
-        [build.repo && `[${copy.tryRepo}](${build.repo})`, build.live && `[${copy.tryLive}](${build.live})`, build.install && `${copy.tryInstall} \`${build.install}\``].filter(
-          (x): x is string => !!x,
-        ),
+    list(
+      [build.repo && `[${copy.tryRepo}](${build.repo})`, build.live && `[${copy.tryLive}](${build.live})`, build.install && `${copy.tryInstall} \`${build.install}\``].filter(
+        (x): x is string => !!x,
       ),
+    ),
     text,
     ended && `## ${copy[ENDING[ended.endingKind]]}`,
     ended && `*${copy.endingAsof} ${e.updated ?? e.published}*`,

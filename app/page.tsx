@@ -67,7 +67,7 @@ export default function Page() {
     /* id="top" is the mark's target in the bar; without it the anchor resolves to nothing */
     <main id="top">
       {/* a hello for whoever opens devtools; the copy is content/console.ts */}
-      <script dangerouslySetInnerHTML={{ __html: consoleHelloScript }} />
+      <script async dangerouslySetInnerHTML={{ __html: consoleHelloScript }} suppressHydrationWarning />
       {/* jsonLd() escapes <, so no field can close the script */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(person) }} />
       {/* counts the visit, on first input — it moved here with the landing page */}

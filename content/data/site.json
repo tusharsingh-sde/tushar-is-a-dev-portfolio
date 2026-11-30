@@ -1,9 +1,9 @@
 {
-  "openTo": "",
+  "openTo": "Open to OSS · Collabs · Hackathons · Roles",
   "headline": {
-    "lead": "Full-stack engineer building",
-    "emphasis": "AI retrieval and agent systems",
-    "tail": "that hold up in production."
+    "lead": "CS Undergrad building",
+    "emphasis": "agentic AI and backend systems",
+    "tail": "that survive real traffic."
   },
   "seeWork": "See the work",
   "toDesk": "There’s a far more fun version of this",
@@ -32,9 +32,9 @@
   },
   "about": {
     "eyebrow": "About",
-    "title": "Hi there!",
+    "title": "Builder first. Open-source always.",
     "portraitPending": "Portrait goes here",
-    "portraitAlt": "Aahil Khan"
+    "portraitAlt": "Tushar Singh"
   },
   "portraitEgg": {
     "taps": 10,
@@ -43,8 +43,8 @@
     "submit": "Answer",
     "wrong": "Nope. Try again.",
     "dismiss": "Never mind",
-    "caption": "sher bacha",
-    "hiddenAlt": "Aahil Khan, off duty",
+    "caption": "builder mode",
+    "hiddenAlt": "Tushar Singh, off duty",
     "flipBack": "Flip back"
   },
   "skills": {
@@ -63,7 +63,7 @@
     "title": "Four things worth opening",
     "lede": "Each of these has a full write-up — highlights, stack, screenshots and links.",
     "readMore": "Read the write-up",
-    "shotPending": "No screenshot yet"
+    "shotPending": "Screenshot coming soon"
   },
   "labBand": {
     "eyebrow": "From the Lab",
@@ -74,15 +74,15 @@
   },
   "credentials": {
     "eyebrow": "The rest of it",
-    "title": "Education, awards, writing",
+    "title": "Education & awards",
     "education": "Education",
     "awards": "Awards",
     "writing": "Writing"
   },
   "closer": {
     "eyebrow": "Contact",
-    "title": "Let's build\nsomething.",
-    "body": "Open for cool builds and interesting problems. The fastest way to reach me is email, I answer all of them.",
+    "title": "Let's build\nsomething real.",
+    "body": "Want to collaborate on a project, contribute to one of my repos, pull me into your open-source codebase, or team up for a hackathon? Drop a message here — you're literally one text away.",
     "plainVersion": "Plain text version"
   },
   "door": {
@@ -103,7 +103,7 @@
     "inspiredSurface": "ajvadlaseen.com",
     "inspiredSurfaceUrl": "https://ajvadlaseen.com",
     "inspiredSurfaceFor": "(type, borders, shadows)",
-    "inspiredRest": "Everything else is mine.",
+    "inspiredRest": "Design inspired by aahil-khan.xyz. Everything else is mine.",
     "agents": "For AI agents"
   },
   "desk": {

@@ -1,157 +1,98 @@
 {
   "jobs": [
     {
-      "slug": "samsung-prism",
-      "role": "Research Intern",
-      "company": "Samsung PRISM",
-      "period": "Jul 2026 – present",
+      "slug": "ai-backend-oss",
+      "role": "Full-Time AI/ML, Backend & Open Source",
+      "company": "Projects & Open Source",
+      "period": "Feb 2026 – present",
       "year": 2026,
-      "meta": "Samsung PRISM · Remote · Jul 2026 – present",
-      "lede": "Teaching multilingual SpeechLLMs to cope with accents they were never really trained on.",
+      "meta": "Independent Builder · Delhi-NCR, India · Feb 2026 – present",
+      "lede": "Building agentic AI systems, resilient FastAPI backends, and competing in national hackathons.",
       "highlights": [
-        "Work-let: **accent-invariant representation learning** for SpeechLLMs, mentored by Dr. Spandan Dey and Hirak Mondal.",
-        "Reproducing and benchmarking baseline multilingual pipelines: **SALM, Qwen-Audio, SALMONN**, then running accent failure analysis to find which accents actually break, and why.",
-        "Building parameter-efficient adaptation using **LoRA adapters**, accent-aware front-end encoders and MoE dynamic adapter routing to improve ASR/AST on accented and low-resource speech, without retraining the whole model.",
-        "Closure deliverable is a **peer-reviewed publication**, so the bar here is a paper rather than a demo."
+        "Shipped **5 production AI applications** hosted on Azure Container Apps and Vercel with automated GitHub Actions CI/CD pipelines.",
+        "Engineered multi-agent pipelines with **LangGraph** (SavageOps SRE) and **Gemini Live** bidirectional audio (TARS ERP).",
+        "Authored **518+ automated tests** with strict Mypy type-safety and robust error recovery patterns across repositories.",
+        "Active open-source contributor and builder in public with over 7 national hackathon finalist selections."
       ],
       "stack": [
-        "Python"
-      ]
-    },
-    {
-      "slug": "zariya",
-      "role": "Full Stack AI Intern",
-      "company": "Oddmind Innovations",
-      "period": "Apr 2026 – present",
-      "year": 2026,
-      "meta": "Oddmind Innovations · Bangalore, remote · Apr 2026 – present",
-      "lede": "Building an AI interview platform end to end — frontend, backend and the realtime layer.",
-      "highlights": [
-        "Shipping across the frontend, backend and **LiveKit** service: custom interviews, realtime sessions and recruiter workflows.",
-        "Built audio interview **evaluation pipelines** on AWS S3 and the Gemini Files API, storing structured scores, recording metadata and recruiter-facing report data.",
-        "Added **versioned prompt templates** with centralised resolution logic, so changing a prompt stops being a find-and-replace across the codebase.",
-        "Recruiter pipeline tooling with server-side filtering and candidate workflow management."
-      ],
-      "stack": [
-        "Next.js",
-        "React",
-        "TypeScript",
-        "Node.js",
-        "Prisma",
-        "S3"
-      ],
-      "images": [
-        "/work/zariya-1.webp",
-        "/work/zariya-2.webp"
-      ]
-    },
-    {
-      "slug": "datesheet",
-      "role": "Backend Engineer",
-      "company": "Datesheet Generator",
-      "period": "Mar – Jul 2025",
-      "year": 2025,
-      "meta": "Datesheet Generator · Thapar University · Mar – Jul 2025",
-      "lede": "Re-architected an exam scheduling system that couldn't survive a page refresh.",
-      "highlights": [
-        "Moved from **session-based state to a persistent MySQL-backed workflow** — the core fix.",
-        "Secure authentication, multi-user support and **savepoints**, so partial work resumes instead of starting over.",
-        "Improved the generation workflow, cutting scheduling errors by **40%**.",
-        "Integrated with **Oracle PeopleSoft** to automate structured data ingestion and export between the legacy system and the new one."
-      ],
-      "stack": [
-        "MySQL",
-        "Python"
-      ]
-    },
-    {
-      "slug": "edutube",
-      "role": "Team Lead / Full-stack",
-      "company": "Thapar EduTube",
-      "period": "Oct 2024 – Jan 2025",
-      "year": 2024,
-      "meta": "Thapar EduTube · Patiala · Oct 2024 – Jan 2025",
-      "lede": "Led 3 engineers building a lecture archival platform for **15,000+** students.",
-      "highlights": [
-        "Backend APIs and dashboards for lecture uploads, metadata management, access control and search.",
-        "Built a **CLI sync tool** for local lecture management with automated YouTube uploads and diff-based updates, which took a large bite out of upload times.",
-        "Evaluated Elasticsearch against **PostgreSQL full-text search** and migrated the search infrastructure — less operational complexity, same performance.",
-        "Used **k6 load testing** and deployment tuning to hold up under concurrent traffic on college-hosted Linux servers."
-      ],
-      "stack": [
-        "Node.js",
-        "Express.js",
-        "PostgreSQL",
-        "Redis",
-        "Docker",
-        "AWS"
-      ],
-      "images": [
-        "/work/edutube-1.webp",
-        "/work/edutube-2.webp",
-        "/work/edutube-3.webp"
-      ]
-    },
-    {
-      "slug": "thapar-exams",
-      "role": "Full-Stack Developer",
-      "company": "Thapar Examinations",
-      "period": "Sept - Oct 2026",
-      "year": 2026,
-      "lede": "Built and maintain exams.thapar.edu, the university's examination management portal, serving students, faculty, HoDs, the examination office and administrators.",
-      "highlights": [
-        "**Student experience:** Personalised datesheets, seat allocation, countdowns, printable views and calendar sync via .ics.",
-        "**Examination workflows:** End-to-end invigilation availability, departmental reviews, duty allocation, approvals and Excel reporting.",
-        "**Security & access control:** Five role RBAC with server enforced permissions, Google sign-in, session management, rate limiting and security audit logs.",
-        "**Release management:** Built a staged datesheet publishing pipeline with conflict detection, anomaly checks, room validation and change aware notifications.",
-        "**Administration & infrastructure:** Developed role management, audit and performance dashboards, plus a Python CLI for controlled, auditable operations."
-      ],
-      "stack": [
-        "Next.js",
-        "React",
-        "TypeScript",
         "Python",
-        "MySQL"
+        "FastAPI",
+        "LangGraph",
+        "Docker",
+        "PostgreSQL",
+        "Supabase",
+        "React"
+      ]
+    },
+    {
+      "slug": "freelance-design",
+      "role": "Freelance Graphic Designer",
+      "company": "Witty Mavericks & Agency Clients",
+      "period": "Dec 2024 – Mar 2026",
+      "year": 2025,
+      "meta": "Agency Clients · Remote · Dec 2024 – Mar 2026",
+      "lede": "Delivered brand identities, visual assets, and high-turnaround creative design for real client campaigns.",
+      "highlights": [
+        "Collaborated with marketing agencies to design social media creatives, ad campaigns, and marketing collateral under strict deadlines.",
+        "Cultivated deep visual taste, layout balance, typography principles, and zero tolerance for sloppy interface design.",
+        "Applied design and UI/UX fundamentals to craft developer-centric interfaces and responsive web apps."
       ],
-      "meta": "Thapar Examinations · Thapar University · Sept - Oct 2026",
-      "images": [
-        "/work/screenshot-from-2026-11-04-14-27-00-2.png",
-        "/work/screenshot-from-2026-11-04-14-27-26-1.png"
+      "stack": [
+        "TypeScript",
+        "Next.js",
+        "Tailwind CSS"
       ]
     }
   ],
   "education": [
     {
-      "institution": "Thapar Institute of Engineering & Technology",
-      "degree": "B.E. Computer Engineering",
-      "detail": "CGPA 9.16 · Aug 2023 – present"
+      "institution": "Meerut Institute of Engineering & Technology (MIET), AKTU",
+      "degree": "B.Tech, Computer Science & Engineering",
+      "detail": "3rd Year · CGPA 7.63 · 2024 – 2028"
     },
     {
-      "institution": "Indian Institute of Technology Madras",
-      "degree": "Diploma in Programming",
-      "detail": "CGPA 8.34 · Sept 2023 – Sept 2025"
+      "institution": "Rishabh Academy",
+      "degree": "Intermediate (PCM) · 77%",
+      "detail": "Class XII · 2023"
+    },
+    {
+      "institution": "Karan Public School",
+      "degree": "High School · 77.8%",
+      "detail": "Class X · 2020"
     }
   ],
   "awards": [
     {
-      "title": "Winner",
-      "event": "Economic Times 2.0 Hackathon"
+      "title": "Finalist",
+      "event": "Smart India Hackathon 2026 (MoE / AICTE)"
     },
     {
-      "title": "Most Useful Real World Workflow Award",
-      "event": "Micro1 Frontier Engineering Challenge"
+      "title": "Finalist",
+      "event": "Smart India Hackathon 2025 (MoE / AICTE)"
     },
     {
-      "title": "Winner",
-      "event": "Samsung PRISM Web Agent Hackathon"
+      "title": "Finalist",
+      "event": "Microsoft Build With Bharat 1.0"
     },
     {
-      "title": "Winner",
-      "event": "NioHack 2026"
+      "title": "Finalist",
+      "event": "HackSynergy National Hackathon"
     },
     {
-      "title": "Innovation Award",
-      "event": "Agentic AI Hackathon, Ulster University (UK)"
+      "title": "Finalist",
+      "event": "Bharat Expo 2026 National Tech Expo"
+    },
+    {
+      "title": "Finalist",
+      "event": "LITHOS National Hackathon"
+    },
+    {
+      "title": "Finalist",
+      "event": "DevGathering Developer Community"
+    },
+    {
+      "title": "Round 1 Completed",
+      "event": "ISRO Bharatiya Antariksh Hackathon 2026"
     }
   ]
 }

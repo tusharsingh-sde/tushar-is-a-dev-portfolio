@@ -1,36 +1,49 @@
 {
   "profile": {
-    "name": "Aahil Khan",
-    "initials": "AK",
-    "resumePdf": "/aahil-khan-resume.pdf",
+    "name": "Tushar Singh",
+    "initials": "TS",
     "portrait": "/pfp/main.jpeg",
+    "resumePdf": "/tushar-singh-resume.pdf",
     "role": {
-      "prefix": "Full stack engineer,",
-      "emphasis": "AI retrieval & agents"
+      "prefix": "CS Undergrad ·",
+      "emphasis": "AI/ML & Backend Engineer"
     },
-    "location": "Bareilly, India",
-    "availability": "",
-    "email": "aahilminookhan@gmail.com",
-    "intro": "I build AI stuff and anything else I find interesting, RAG pipelines, multi agent systems, Full Stack apps, and generally anything that looks shiny at 2AM in the morning :)",
+    "location": "Meerut / Delhi-NCR, India",
+    "availability": "Open to OSS · Collabs · Hackathons · Roles",
+    "email": "tusharsingh.sde@gmail.com",
+    "intro": "CS undergrad, Agentic AI enthusiast, and open-source contributor who builds to solve real problems. I ship backend systems and live AI apps, and I rarely sit out a hackathon. Got an open-source repo, a wild build idea, or a team that needs a builder? You're one message away.",
     "notes": [
-      "Right now I split my time between two internships: building production AI systems at Oddmind Innovations, and working on accent invariant speech research with Samsung PRISM",
-      "I like building things, breaking them, and occasionally wondering why I decided to build them in the first place"
+      "I'm a 3rd-year CS student who spent over a year freelancing in design before going all-in on AI/ML, backend engineering, and open source in Feb 2026. I care about code that survives real traffic and interfaces people actually enjoy using.",
+      "Give me 24 to 36 hours, a real problem, and a squad, and we're shipping a working system before the timer hits zero. Always down to contribute to your repo, or welcome your PRs on mine."
     ],
-    "deskWelcome": "Almost forgot, Welcome to the site! Leave a note if you like it :D",
+    "deskWelcome": "Welcome to the canvas! Leave a note on the wall, inspect the flagships, or drop a message :D",
     "links": [
       {
         "label": "GitHub",
-        "href": "https://github.com/aahil-khan"
+        "href": "https://github.com/tusharsingh-sde"
       },
       {
         "label": "LinkedIn",
-        "href": "https://www.linkedin.com/in/aahil-khan77/"
+        "href": "https://linkedin.com/in/tushar-singh-5037273b4"
       },
       {
         "label": "Email",
-        "href": "mailto:aahilminookhan@gmail.com"
+        "href": "mailto:tusharsingh.sde@gmail.com"
       }
     ]
   },
-  "headlineStats": []
+  "headlineStats": [
+    {
+      "value": "7 / 8",
+      "label": "National Finals"
+    },
+    {
+      "value": "518+",
+      "label": "Automated Tests"
+    },
+    {
+      "derived": "wins",
+      "label": "Hackathon Awards"
+    }
+  ]
 }

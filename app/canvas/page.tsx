@@ -64,13 +64,13 @@ export default async function Page() {
     node.kind === 'app'
       ? ({ kind: 'app', app: tile(byId.get(node.id)!) } as const)
       : ({
-          kind: 'folder',
-          id: node.id,
-          label: node.label,
-          icon: node.icon,
-          colour: node.colour,
-          apps: node.items.map((id) => tile(byId.get(id)!)),
-        } as const),
+        kind: 'folder',
+        id: node.id,
+        label: node.label,
+        icon: node.icon,
+        colour: node.colour,
+        apps: node.items.map((id) => tile(byId.get(id)!)),
+      } as const),
   )
   const externals = externalApps.map((a) => ({
     id: a.id,
@@ -83,7 +83,7 @@ export default async function Page() {
   return (
     <main>
       {/* a hello for whoever opens devtools; the copy is content/console.ts */}
-      <script dangerouslySetInnerHTML={{ __html: consoleHelloScript }} />
+      <script async dangerouslySetInnerHTML={{ __html: consoleHelloScript }} suppressHydrationWarning />
       {/* counts the visit through the site's one admission gate, as `/` does */}
       <VisitPing />
       {/*

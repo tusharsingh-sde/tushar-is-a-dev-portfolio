@@ -1,7 +1,7 @@
 # portfolio-canvas
 
-Aahil Khan's portfolio: a scrolling front page and an infinite-canvas desktop.
-Live at [aahil-khan.xyz](https://aahil-khan.xyz).
+Tushar Singh's portfolio: a scrolling front page and an infinite-canvas desktop.
+Design inspired by [aahil-khan.xyz](https://aahil-khan.xyz).
 
 ## Building on this
 

@@ -1,18 +1,18 @@
 {
-  "updated": "2026-08",
-  "lede": "A snapshot, short and sweet.",
+  "updated": "2026-11",
+  "lede": "A snapshot of what I'm locked in on right now.",
   "items": [
     {
       "label": "Building",
-      "what": "Holt, started as a simple CLI, evolved into a TUI, and is now being shipped as a full web dashboard."
+      "what": "SavageOps (LangGraph multi-agent SRE auto-remediation) and TARS (Gemini Live voice-first FMCG order capture agent)."
     },
     {
-      "label": "Also Looking into",
-      "what": "Gnome extensions, love 'em to death, going to publish some of my own too"
+      "label": "Researching",
+      "what": "Sub-second live computer vision on serverless CPU and cross-modal satellite retrieval using RemoteCLIP and FAISS."
     },
     {
-      "label": "Thinking about",
-      "what": "Increasing OSS contributions, boy is it getting competetive"
+      "label": "Competing",
+      "what": "National hackathons and open-source contributions. 7/8 finals reached, always down for a real problem to solve."
     }
   ],
   "foot": "Borrowed from Derek Sivers, who has been telling people to keep one of these for years."
