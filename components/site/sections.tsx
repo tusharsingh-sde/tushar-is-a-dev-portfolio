@@ -11,6 +11,8 @@ import {
   site,
   toolGroups,
 } from '@/content'
+import { CloserEmail } from '@/components/site/closer-email'
+import { ContactForm } from '@/components/site/contact-form'
 import { Contributions } from '@/components/site/contributions'
 import { JobCard } from '@/components/site/job-card'
 import { NavDrawer } from '@/components/site/nav-drawer'
@@ -19,6 +21,9 @@ import { ThemeToggle } from '@/components/site/theme-toggle'
 import { WorkCases } from '@/components/site/work-cases'
 import { labPublic } from '@/lib/lab/doors'
 import { portraitEggOn } from '@/lib/portrait-egg'
+
+/** Toggle all `/canvas` entry points on the main portfolio page. Flip to `true` to restore. */
+const SHOW_CANVAS_ENTRY = false
 
 /*
  * The front page, as server components.
@@ -65,7 +70,7 @@ export function Bar() {
           </a>
         ) : null}
         {/* phone only — the inline nav can't fit beside the mark and the controls below 820px */}
-        <NavDrawer lab={labPublic} />
+        <NavDrawer lab={labPublic} canvas={SHOW_CANVAS_ENTRY} />
       </header>
 
     </>
@@ -131,11 +136,13 @@ export function Hero() {
             </span>
           </a>
           {/* an in-page jump, not a route: the closer explains what the desk is before you go */}
-          <a className="ghost" href="#desk">
-            <span className="ghost__dot" aria-hidden />
-            {site.toDesk}
-            <span className="ghost__badge">{site.toDeskBadge}</span>
-          </a>
+          {SHOW_CANVAS_ENTRY ? (
+            <a className="ghost" href="#desk">
+              <span className="ghost__dot" aria-hidden />
+              {site.toDesk}
+              <span className="ghost__badge">{site.toDeskBadge}</span>
+            </a>
+          ) : null}
         </div>
 
         {/* the numbers come from /edit; with none set, the strip and its rule go entirely */}
@@ -252,7 +259,7 @@ export function Experience() {
                   <span>
                     <b>{job.company}</b>
                     <span>
-                      {job.role} · {job.year}
+                      {job.role} · {job.yearLabel ?? job.year}
                     </span>
                   </span>
                 </a>
@@ -273,7 +280,7 @@ export function Experience() {
               company={job.company}
               lede={job.lede}
               highlights={job.highlights}
-              stack={job.stack}
+              stack={job.tags?.length ? job.tags : job.stack}
             />
           ))}
         </div>
@@ -341,50 +348,60 @@ export function Credentials() {
 
 export function Closer() {
   return (
-    <section className="closer" id="contact" data-closer>
+    <section
+      className={`closer${SHOW_CANVAS_ENTRY ? '' : ' closer--no-door'}`}
+      id="contact"
+      data-closer
+    >
       <div className="closer__field" data-closer-field aria-hidden />
       <div className="wrap closer__inner">
-        <h2>
-          {site.closer.title.split('\n').map((line, i) => (
-            <span key={i} style={{ display: 'block' }}>
-              {line}
-            </span>
-          ))}
-        </h2>
-        <p>{site.closer.body}</p>
-        <a className="closer__mail" href={`mailto:${profile.email}`}>
-          {profile.email}
-        </a>
+        <div className="closer__grid">
+          <div className="closer__lead">
+            <h2>
+              {site.closer.title.split('\n').map((line, i) => (
+                <span key={i} style={{ display: 'block' }}>
+                  {line}
+                </span>
+              ))}
+            </h2>
+            <p>{site.closer.body}</p>
+            <CloserEmail email={profile.email} />
 
-        <div className="closer__links">
-          {profile.links
-            .filter((l) => l.href.startsWith('http'))
-            .map((l) => (
-              <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer">
-                {l.label} <span aria-hidden>↗</span>
-              </a>
-            ))}
-          {profile.resumePdf ? (
-            <a href={profile.resumePdf} download>
-              {site.resume.short} <span aria-hidden>↓</span>
-            </a>
-          ) : null}
+            <div className="closer__links">
+              {profile.links
+                .filter((l) => l.href.startsWith('http'))
+                .map((l) => (
+                  <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer">
+                    {l.label} <span aria-hidden>↗</span>
+                  </a>
+                ))}
+              {profile.resumePdf ? (
+                <a href={profile.resumePdf} download>
+                  {site.resume.short} <span aria-hidden>↓</span>
+                </a>
+              ) : null}
+            </div>
+          </div>
+
+          <ContactForm email={profile.email} />
         </div>
 
-        <div className="door" id="desk">
-          <div className="door__copy">
-            <p className="door__title">{site.door.title}</p>
-            <p>{site.door.body}</p>
-            <p>{site.door.scores}</p>
-            <p>{site.door.hidden}</p>
+        {SHOW_CANVAS_ENTRY ? (
+          <div className="door" id="desk">
+            <div className="door__copy">
+              <p className="door__title">{site.door.title}</p>
+              <p>{site.door.body}</p>
+              <p>{site.door.scores}</p>
+              <p>{site.door.hidden}</p>
+            </div>
+            <div className="door__go">
+              <Link href="/canvas">
+                {site.door.action} <span aria-hidden>→</span>
+              </Link>
+              <p className="door__note">{site.door.note}</p>
+            </div>
           </div>
-          <div className="door__go">
-            <Link href="/canvas">
-              {site.door.action} <span aria-hidden>→</span>
-            </Link>
-            <p className="door__note">{site.door.note}</p>
-          </div>
-        </div>
+        ) : null}
       </div>
     </section>
   )
@@ -411,15 +428,11 @@ export function Foot() {
         </span>
         <span>{site.footer.note}</span>
         <span className="foot__credit">
-          {site.footer.inspiredLead}{' '}
-          <a href={site.footer.inspiredShellUrl} target="_blank" rel="noopener noreferrer">
-            {site.footer.inspiredShell}
+          Shoutout to{' '}
+          <a href="https://aahil-khan.xyz" target="_blank" rel="noopener noreferrer">
+            Aahil Khan
           </a>{' '}
-          {site.footer.inspiredShellFor} {site.footer.inspiredJoin}{' '}
-          <a href={site.footer.inspiredSurfaceUrl} target="_blank" rel="noopener noreferrer">
-            {site.footer.inspiredSurface}
-          </a>{' '}
-          {site.footer.inspiredSurfaceFor}. {site.footer.inspiredRest}
+          for the open-source template — the canvas is his, the chaos (and projects) are all mine.
         </span>
         {labPublic ? (
           /* a full page load into the Lab's own pages, like every door to them */

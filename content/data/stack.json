@@ -15,8 +15,7 @@
         "logo": "/logos/javascript-original.svg"
       },
       {
-        "name": "Java",
-        "logo": "/logos/java-original.svg"
+        "name": "SQL"
       }
     ]
   },
@@ -36,22 +35,20 @@
         "logo": "/logos/react-original.svg"
       },
       {
-        "name": "Node.js",
-        "logo": "/logos/nodejs-original.svg"
-      },
-      {
-        "name": "Express.js",
-        "logo": "/logos/express-original.svg"
-      },
-      {
-        "name": "Three.js"
+        "name": "Vite"
       },
       {
         "name": "Tailwind CSS",
         "logo": "/logos/tailwindcss-original.svg"
       },
       {
+        "name": "Three.js"
+      },
+      {
         "name": "Streamlit"
+      },
+      {
+        "name": "WebSockets"
       },
       {
         "name": "PWA"
@@ -81,6 +78,9 @@
         "name": "Groq API"
       },
       {
+        "name": "OpenRouter"
+      },
+      {
         "name": "YOLOv11"
       },
       {
@@ -100,6 +100,9 @@
         "logo": "/logos/openai.png"
       },
       {
+        "name": "SentenceTransformers"
+      },
+      {
         "name": "OpenCV"
       },
       {
@@ -111,6 +114,26 @@
     ]
   },
   {
+    "label": "ML & Experimentation",
+    "tools": [
+      {
+        "name": "Google Colab"
+      },
+      {
+        "name": "Jupyter"
+      },
+      {
+        "name": "Kaggle"
+      },
+      {
+        "name": "Roboflow"
+      },
+      {
+        "name": "Hugging Face"
+      }
+    ]
+  },
+  {
     "label": "Databases & Vector Stores",
     "tools": [
       {
@@ -118,10 +141,10 @@
         "logo": "/logos/postgresql-original.svg"
       },
       {
-        "name": "Supabase"
+        "name": "Neon PostgreSQL"
       },
       {
-        "name": "Neon PostgreSQL"
+        "name": "Supabase"
       },
       {
         "name": "ChromaDB"
@@ -130,24 +153,12 @@
         "name": "FAISS"
       },
       {
-        "name": "Redis",
-        "logo": "/logos/redis-original.svg"
-      },
-      {
-        "name": "MySQL",
-        "logo": "/logos/mysql-original.svg"
-      },
-      {
         "name": "SQLite",
         "logo": "/logos/sqlite-original.svg"
       },
       {
         "name": "SQLAlchemy 2.0",
         "logo": "/logos/sqlalchemy-original.svg"
-      },
-      {
-        "name": "Prisma",
-        "logo": "/logos/prisma-original.svg"
       }
     ]
   },
@@ -162,14 +173,18 @@
         "name": "Azure Container Apps"
       },
       {
-        "name": "Google Cloud Run"
-      },
-      {
         "name": "Vercel",
         "logo": "/logos/vercel-original.svg"
       },
       {
         "name": "Nginx"
+      },
+      {
+        "name": "Cloudflare Tunnels",
+        "logo": "/logos/cloudflare-original.svg"
+      },
+      {
+        "name": "GHCR"
       },
       {
         "name": "Git",
@@ -194,17 +209,16 @@
     ]
   },
   {
-    "label": "Testing & Typing",
+    "label": "Testing & Quality",
     "tools": [
       {
         "name": "Pytest"
       },
       {
-        "name": "Vitest",
-        "logo": "/logos/Vitest.svg"
+        "name": "Mypy"
       },
       {
-        "name": "Mypy"
+        "name": "Ruff"
       }
     ]
   }

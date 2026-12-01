@@ -18,7 +18,15 @@ import { prefersReducedMotion } from '@/lib/site-motion'
  * first image instead meant a set mixing a full-page capture with a viewport one produced a frame
  * that fitted one and stranded the other, and made the carousel a different height per project.
  */
-export function Shots({ images, alt }: { images: readonly string[]; alt: string }) {
+export function Shots({
+  images,
+  alt,
+  mobile = false,
+}: {
+  images: readonly string[]
+  alt: string
+  mobile?: boolean
+}) {
   const track = useRef<HTMLDivElement>(null)
   const [index, setIndex] = useState(0)
   const many = images.length > 1
@@ -41,7 +49,7 @@ export function Shots({ images, alt }: { images: readonly string[]; alt: string 
   }, [images.length])
 
   return (
-    <div className="shots">
+    <div className={`shots${mobile ? ' shots--mobile' : ''}`}>
       <div className="shots__track" ref={track} onScroll={onScroll}>
         {images.map((src, i) => (
           <div className="shots__slide" key={src}>

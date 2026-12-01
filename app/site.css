@@ -791,6 +791,12 @@
 }
 .site .case__shot:hover { transform: translate(-3px, -3px); box-shadow: 8px 8px 0 0 var(--border); }
 
+.site .case__shot--mobile {
+  aspect-ratio: 9 / 16;
+  width: min(100%, 280px);
+  justify-self: center;
+}
+
 /* a project with no screenshot yet — an honest empty frame, never a borrowed image */
 .site .case__shot--none {
   display: grid;
@@ -1190,6 +1196,9 @@
   overflow: hidden;
   padding-block: clamp(5rem, 16vh, 10rem);
 }
+.site .closer--no-door {
+  padding-block: clamp(4.5rem, 11vh, 6.5rem);
+}
 /*
  * Faint on purpose. At 22%/45% the accent composited to olive over --ink — the section read as
  * dirty rather than dark, and a wash that size blows the "accent ≤ 5% of pixels" budget by
@@ -1205,17 +1214,29 @@
     radial-gradient(circle 30vw at 88% 76%, color-mix(in srgb, var(--surface) 55%, transparent), transparent 58%);
 }
 .site .closer__inner { position: relative; z-index: 1; }
-.site .closer h2 { font-size: clamp(2.5rem, 8vw, 6rem); line-height: 0.95; letter-spacing: -0.04em; }
+.site .closer__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+.site .closer h2 { font-size: clamp(2.5rem, 5vw, 4.35rem); line-height: 0.95; letter-spacing: -0.04em; }
 .site .closer p {
   margin-top: 1.5rem;
   color: var(--ink-muted);
   max-width: 48ch;
   font-size: 1.125rem;
 }
+.site .closer__mail-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
 .site .closer__mail {
   display: inline-block;
-  margin-top: 2.5rem;
-  font-size: clamp(1.125rem, 3.2vw, 2rem);
+  font-size: clamp(1.125rem, 2.8vw, 1.875rem);
   font-weight: 500;
   letter-spacing: -0.02em;
   text-decoration: none;
@@ -1223,7 +1244,25 @@
   padding-bottom: 0.25rem;
   word-break: break-word;
 }
-.site .closer__links { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2.5rem; }
+.site .closer__copied {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.2;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-chip);
+  border: 1.5px solid var(--border);
+  background: var(--accent);
+  color: var(--accent-ink);
+  opacity: 0;
+  transform: translateY(2px);
+  transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out);
+  pointer-events: none;
+}
+.site .closer__copied.is-shown {
+  opacity: 1;
+  transform: translateY(0);
+}
+.site .closer__links { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
 .site .closer__links a {
   display: inline-flex;
   align-items: center;
@@ -1242,6 +1281,170 @@
   background: var(--ink);
   color: var(--canvas-base);
   border-color: var(--ink);
+}
+
+.site .contact-card {
+  position: relative;
+  border: var(--bw) solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  box-shadow: var(--shadow-hard);
+}
+.site .contact-card__head h3 {
+  font-size: clamp(1.375rem, 2.4vw, 1.75rem);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.site .closer .contact-card__sub {
+  margin-top: 0.45rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  max-width: none;
+  color: var(--ink-muted);
+}
+.site .contact-card__sub b { color: var(--ink); font-weight: 600; }
+.site .contact-form {
+  display: grid;
+  gap: 1.1rem;
+  margin-top: 1.35rem;
+}
+.site .contact-hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.site .contact-field {
+  display: grid;
+  gap: 0.45rem;
+}
+.site .contact-field__label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-subtle);
+}
+.site .contact-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.site .contact-topic {
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.25;
+  padding: 0.4rem 0.75rem;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid color-mix(in srgb, var(--ink) 28%, transparent);
+  background: var(--canvas-base);
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: background 180ms var(--ease-out), color 180ms var(--ease-out),
+    border-color 180ms var(--ease-out);
+}
+.site .contact-topic:hover {
+  border-color: var(--border);
+  color: var(--ink);
+}
+.site .contact-topic.is-active {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--border);
+}
+.site .contact-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+.site .contact-input {
+  width: 100%;
+  font: inherit;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  padding: 0.65rem 0.85rem;
+  border: var(--bw) solid color-mix(in srgb, var(--ink) 24%, transparent);
+  border-radius: var(--radius-chip);
+  background: var(--canvas-base);
+  color: var(--ink);
+  transition: border-color 180ms var(--ease-out), background 180ms var(--ease-out);
+}
+.site .contact-input::placeholder {
+  color: var(--ink-subtle);
+  opacity: 1;
+}
+.site .contact-input:focus {
+  outline: none;
+  border-color: var(--border);
+  background: var(--surface);
+}
+.site .contact-textarea {
+  resize: vertical;
+  min-height: 112px;
+}
+.site .closer .contact-note {
+  margin-top: 0;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  max-width: none;
+  color: var(--ink-subtle);
+}
+.site .contact-submit {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.65rem 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: var(--bw) solid var(--border);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-hard);
+  cursor: pointer;
+  transition: transform 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
+}
+.site .contact-submit:hover:not(:disabled) {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 0 var(--border);
+}
+.site .contact-submit:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 0 var(--border);
+}
+.site .contact-submit:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+.site .closer .contact-feedback {
+  margin-top: 0;
+  max-width: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.45;
+  padding: 0.65rem 0.9rem;
+  border-radius: var(--radius-chip);
+  border: 1.5px solid var(--border);
+  color: var(--ink);
+}
+.site .closer .contact-feedback--ok {
+  background: color-mix(in srgb, var(--accent) 26%, var(--surface));
+}
+.site .closer .contact-feedback--err {
+  background: color-mix(in srgb, #dc2626 14%, var(--surface));
+}
+@media (max-width: 900px) {
+  .site .closer__grid { grid-template-columns: 1fr; align-items: start; }
+}
+@media (max-width: 640px) {
+  .site .contact-row { grid-template-columns: 1fr; }
 }
 
 /* the side alley, stated plainly rather than sold */
@@ -1350,9 +1553,12 @@
   .site .closer { padding-block: 4rem; }
   .site .closer h2 { font-size: 2.25rem; }
   .site .closer p { font-size: 1rem; }
-  .site .closer__mail { font-size: 1.0625rem; margin-top: 1.75rem; }
-  .site .closer__links { margin-top: 1.75rem; gap: 0.5rem; }
+  .site .closer__mail-wrap { margin-top: 1.5rem; }
+  .site .closer__mail { font-size: 1.0625rem; }
+  .site .closer__links { margin-top: 1.5rem; gap: 0.5rem; }
   .site .closer__links a { min-height: 42px; font-size: 0.9375rem; padding-inline: 0.9rem; }
+  .site .contact-card { padding: 1.1rem; }
+  .site .contact-submit { min-height: 46px; font-size: 0.9375rem; }
   .site .door { margin-top: 2.5rem; }
   .site .door p { font-size: 0.9375rem; }
 }
@@ -1452,6 +1658,16 @@
  * being cropped. Same rule the canvas uses for a project's image set.
  */
 .site .shots { margin-top: clamp(2.5rem, 7vh, 4rem); }
+.site .shots--mobile {
+  max-width: 340px;
+  margin-inline: auto;
+}
+.site .shots--mobile .shots__track {
+  aspect-ratio: 9 / 16;
+}
+.site .shots--mobile .shots__slide {
+  height: 100%;
+}
 .site .shots__track {
   display: flex;
   overflow-x: auto;

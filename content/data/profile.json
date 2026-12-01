@@ -5,16 +5,17 @@
     "portrait": "/pfp/main.jpeg",
     "resumePdf": "/tushar-singh-resume.pdf",
     "role": {
-      "prefix": "CS Undergrad ·",
+      "prefix": "CSE Undergrad ·",
       "emphasis": "AI/ML & Backend Engineer"
     },
     "location": "Meerut / Delhi-NCR, India",
-    "availability": "Open to OSS · Collabs · Hackathons · Roles",
+    "availability": "",
     "email": "tusharsingh.sde@gmail.com",
-    "intro": "CS undergrad, Agentic AI enthusiast, and open-source contributor who builds to solve real problems. I ship backend systems and live AI apps, and I rarely sit out a hackathon. Got an open-source repo, a wild build idea, or a team that needs a builder? You're one message away.",
+    "intro": "I build backend systems, AI apps and basically any 2AM idea that hits right before bed and has me thinking, “people would lose their minds if I actually built this.”",
     "notes": [
-      "I'm a 3rd-year CS student who spent over a year freelancing in design before going all-in on AI/ML, backend engineering, and open source in Feb 2026. I care about code that survives real traffic and interfaces people actually enjoy using.",
-      "Give me 24 to 36 hours, a real problem, and a squad, and we're shipping a working system before the timer hits zero. Always down to contribute to your repo, or welcome your PRs on mine."
+      "RAG pipelines, multi-agent systems, full-stack apps — I’m mostly just into taking a wild thought, breaking everything twice along the way, and somehow getting it live.",
+      "Open-source devs basically raised me, so almost everything I build stays open source too.",
+      "(And yeah, currently a 3rd-year B.Tech CSE student at MIET, Meerut.)"
     ],
     "deskWelcome": "Welcome to the canvas! Leave a note on the wall, inspect the flagships, or drop a message :D",
     "links": [
@@ -32,18 +33,5 @@
       }
     ]
   },
-  "headlineStats": [
-    {
-      "value": "7 / 8",
-      "label": "National Finals"
-    },
-    {
-      "value": "518+",
-      "label": "Automated Tests"
-    },
-    {
-      "derived": "wins",
-      "label": "Hackathon Awards"
-    }
-  ]
+  "headlineStats": []
 }

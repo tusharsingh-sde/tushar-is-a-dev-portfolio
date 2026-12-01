@@ -23,7 +23,7 @@ import { site } from '@/content'
  * block for `position: fixed` descendants. Left in place, the drawer resolved `inset: 0` against
  * the 428×64 bar instead of the viewport and rendered as a small box in the corner.
  */
-export function NavDrawer({ lab = false }: { lab?: boolean }) {
+export function NavDrawer({ lab = false, canvas = false }: { lab?: boolean; canvas?: boolean }) {
   const [open, setOpen] = useState(false)
   const panel = useRef<HTMLDivElement>(null)
   const button = useRef<HTMLButtonElement>(null)
@@ -117,10 +117,12 @@ export function NavDrawer({ lab = false }: { lab?: boolean }) {
                   {l.label}
                 </a>
               ))}
-              <Link className="drawer__desk" href="/canvas" onClick={() => setOpen(false)}>
-                {site.nav.desk}
-                <span className="drawer__badge">{site.toDeskBadge}</span>
-              </Link>
+              {canvas ? (
+                <Link className="drawer__desk" href="/canvas" onClick={() => setOpen(false)}>
+                  {site.nav.desk}
+                  <span className="drawer__badge">{site.toDeskBadge}</span>
+                </Link>
+              ) : null}
             </nav>
           </div>
             </div>,

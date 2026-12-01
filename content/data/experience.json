@@ -2,17 +2,17 @@
   "jobs": [
     {
       "slug": "ai-backend-oss",
-      "role": "Full-Time AI/ML, Backend & Open Source",
+      "role": "AI/ML & Backend Builder",
       "company": "Projects & Open Source",
       "period": "Feb 2026 – present",
       "year": 2026,
-      "meta": "Independent Builder · Delhi-NCR, India · Feb 2026 – present",
-      "lede": "Building agentic AI systems, resilient FastAPI backends, and competing in national hackathons.",
+      "meta": "Projects & Open Source · Delhi-NCR, India · Feb 2026 – present",
+      "lede": "Building agentic AI systems, FastAPI backends, and open-source tools that actually run in production.",
       "highlights": [
-        "Shipped **5 production AI applications** hosted on Azure Container Apps and Vercel with automated GitHub Actions CI/CD pipelines.",
-        "Engineered multi-agent pipelines with **LangGraph** (SavageOps SRE) and **Gemini Live** bidirectional audio (TARS ERP).",
-        "Authored **518+ automated tests** with strict Mypy type-safety and robust error recovery patterns across repositories.",
-        "Active open-source contributor and builder in public with over 7 national hackathon finalist selections."
+        "Shipped **5 live AI applications** deployed on Azure Container Apps and Vercel with automated GitHub Actions CI/CD pipelines.",
+        "Engineered multi-agent and real-time pipelines using **LangGraph** (SavageOps SRE) and **Gemini Live** bidirectional audio (TARS ERP).",
+        "Focused on clean, type-safe Python backends with Dockerized deployments and solid error recovery — zero \"works on my machine\" excuses.",
+        "Building and shipping everything in the open, with a few national hackathon finals along the way."
       ],
       "stack": [
         "Python",
@@ -25,22 +25,26 @@
       ]
     },
     {
-      "slug": "freelance-design",
-      "role": "Freelance Graphic Designer",
-      "company": "Witty Mavericks & Agency Clients",
+      "slug": "growth-meme-marketing",
+      "role": "Marketing Advisor & Creator",
+      "company": "Growth & Meme Marketing",
       "period": "Dec 2024 – Mar 2026",
       "year": 2025,
-      "meta": "Agency Clients · Remote · Dec 2024 – Mar 2026",
-      "lede": "Delivered brand identities, visual assets, and high-turnaround creative design for real client campaigns.",
+      "yearLabel": "2024–2026",
+      "meta": "Growth & Meme Marketing · Remote · Dec 2024 – Mar 2026",
+      "lede": "Used to run a meme page pulling 70M+ monthly views, so I got weirdly good at gaming the algorithm. Helped brands and influencers sneak into viral trends, drove real money for them (and made a solid chunk myself) — right up until Instagram nuked the page and pushed me all-in on engineering.",
       "highlights": [
-        "Collaborated with marketing agencies to design social media creatives, ad campaigns, and marketing collateral under strict deadlines.",
-        "Cultivated deep visual taste, layout balance, typography principles, and zero tolerance for sloppy interface design.",
-        "Applied design and UI/UX fundamentals to craft developer-centric interfaces and responsive web apps."
+        "Built and scaled an independent meme page to **70M+ monthly views**, reverse-engineering social algorithms, retention hooks, and internet culture for consistent organic reach.",
+        "Advised brands and agencies on **stealth meme marketing** — weaving products into trending formats so campaigns felt native instead of like forced ads.",
+        "Managed social media pages and content strategy for influencers, handling trend-jacking and high-turnaround campaigns that drove real reach and revenue."
       ],
-      "stack": [
-        "TypeScript",
-        "Next.js",
-        "Tailwind CSS"
+      "stack": [],
+      "tags": [
+        "Growth Strategy",
+        "Social Algorithms",
+        "Meme Marketing",
+        "Content Ops",
+        "Brand Campaigns"
       ]
     }
   ],

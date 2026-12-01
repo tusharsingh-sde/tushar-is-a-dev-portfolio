@@ -52,3 +52,4 @@ next-env.d.ts
 .build-sha
 .watch.lock
 .watch-failed
+memory.md

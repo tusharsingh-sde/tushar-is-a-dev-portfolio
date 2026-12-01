@@ -1,9 +1,9 @@
 {
-  "openTo": "Open to OSS · Collabs · Hackathons · Roles",
+  "openTo": "",
   "headline": {
     "lead": "CS Undergrad building",
-    "emphasis": "agentic AI and backend systems",
-    "tail": "that survive real traffic."
+    "emphasis": "Agentic AI, Backend systems and Projects",
+    "tail": "that actually leave localhost."
   },
   "seeWork": "See the work",
   "toDesk": "There’s a far more fun version of this",
@@ -32,7 +32,7 @@
   },
   "about": {
     "eyebrow": "About",
-    "title": "Builder first. Open-source always.",
+    "title": "Hey there! 🙋🏻‍♂️",
     "portraitPending": "Portrait goes here",
     "portraitAlt": "Tushar Singh"
   },
@@ -81,8 +81,8 @@
   },
   "closer": {
     "eyebrow": "Contact",
-    "title": "Let's build\nsomething real.",
-    "body": "Want to collaborate on a project, contribute to one of my repos, pull me into your open-source codebase, or team up for a hackathon? Drop a message here — you're literally one text away.",
+    "title": "Let’s build\nsomething real.",
+    "body": "Got an AI/backend role, an open-source repo, a wild build idea, or just want to say hi? Drop a message — I actually reply fast.",
     "plainVersion": "Plain text version"
   },
   "door": {

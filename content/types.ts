@@ -87,9 +87,13 @@ export interface Job {
   period: string
   /** Sort key and the year shown in the list. */
   year: number
+  /** Optional display override for the sidebar list year, e.g. '2024–2026'. */
+  yearLabel?: string
   lede: string
   highlights: string[]
   stack: string[]
+  /** Optional role tags shown on the card when they do not belong on the Stack shelf. */
+  tags?: string[]
   /** Screenshots, in order. See `Project.images`. */
   images?: string[]
   meta?: string

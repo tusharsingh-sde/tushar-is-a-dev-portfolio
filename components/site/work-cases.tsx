@@ -42,7 +42,7 @@ export function WorkCases({
         noise for a keyboard or screen-reader user.
       */}
       <Link
-        className={`case__shot${p.images?.length ? '' : ' case__shot--none'}`}
+        className={`case__shot${p.images?.length ? '' : ' case__shot--none'}${['tars', 'wastevisor'].includes(p.slug) ? ' case__shot--mobile' : ''}`}
         href={`/work/${p.slug}`}
         data-case-shot
         tabIndex={-1}

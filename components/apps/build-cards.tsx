@@ -510,7 +510,7 @@ export async function buildCards(): Promise<CardDef[]> {
               <li key={i}>{rich(h)}</li>
             ))}
           </ul>
-          <StackChips names={j.stack} />
+          <StackChips names={j.tags?.length ? j.tags : j.stack} />
         </>
       ),
     })

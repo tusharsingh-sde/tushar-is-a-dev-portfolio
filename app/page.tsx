@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Script from 'next/script'
 
 import { SiteMotion } from '@/components/site/motion'
 import {
@@ -67,7 +68,7 @@ export default function Page() {
     /* id="top" is the mark's target in the bar; without it the anchor resolves to nothing */
     <main id="top">
       {/* a hello for whoever opens devtools; the copy is content/console.ts */}
-      <script async dangerouslySetInnerHTML={{ __html: consoleHelloScript }} suppressHydrationWarning />
+      <Script id="console-hello" strategy="afterInteractive" dangerouslySetInnerHTML={{ __html: consoleHelloScript }} />
       {/* jsonLd() escapes <, so no field can close the script */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(person) }} />
       {/* counts the visit, on first input — it moved here with the landing page */}

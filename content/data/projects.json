@@ -2,19 +2,19 @@
   {
     "slug": "savageops",
     "name": "SavageOps",
-    "tagline": "Multi-agent AI DevOps & SRE incident auto-remediation",
+    "tagline": "AI SRE that roasts your broken code — then fixes it",
     "year": 2026,
     "kind": "System",
     "tag": "Flagship",
     "meta": "2026 · Multi-Agent SRE · Python, FastAPI, LangGraph, Supabase, Grafana",
-    "award": "4-Agent LangGraph SRE · 122+ Tests · 3 Providers Failover",
-    "lede": "An on-call auto-remediation system that triages Grafana/Loki alert webhooks, conducts automated root-cause analysis, roasts offending code, and opens AST/Ruff-validated pull requests.",
+    "award": "4-Agent LangGraph · 3-Provider Failover · Human-in-the-Loop",
+    "lede": "Catches Grafana/Loki crashes, runs a 4-agent LangGraph triage with automatic provider failover, roasts the buggy commit, and opens a GitHub PR with a human still holding the merge button.",
     "highlights": [
-      "Orchestrates a **4-agent pipeline** in LangGraph (Sentinel Ingestion, Triage, Analyst, Fixer) with 2 human approval gates before code ships.",
-      "Sentinel verifies **SHA-256 signatures** on Grafana webhooks, debounces firing alert groups, and enforces semaphore concurrency control.",
-      "Analyst performs **root-cause analysis** and git blame tracing with invariant checks, proposing fast and permanent remediations.",
-      "Fixer drafts syntax-checked patches, runs **AST parsing + Ruff lint**, opens GitHub PRs, and triggers a **self-healing CI retry loop** on test failures.",
-      "Comprehensive test suite of **122+ Pytest tests** across 20 modules with multi-provider LLM failover across Gemini, Groq, and OpenRouter."
+      "Orchestrates **4 LangGraph agents** (Triage, Analyst, Spokesperson, Fixer) behind **2 human approval gates** so no code ships without explicit sign-off.",
+      "**Sentinel** gateway handles Bearer-authenticated Grafana webhooks, 15s backup polling, deterministic fingerprinting, cooldown debouncing, and semaphore concurrency (max 3).",
+      "**Hardening & security** via `redact_untrusted_data()` secret scrubbing, LogQL injection sanitization, path-traversal blocking, **AST + Ruff** pre-PR checks, and a **self-healing CI retry loop**.",
+      "**Multi-provider LLM failover** across Gemini, Groq, and OpenRouter with thread-safe rate limits, daily token caps, and Supabase `agent_runs` telemetry.",
+      "Includes a first-class **`savageops` CLI** (`run`, `doctor`, `models`, `simulate`, `init`), Prometheus `/metrics`, and **122+ Pytest tests** across 20 modules."
     ],
     "stack": [
       "Python",
@@ -42,13 +42,13 @@
   {
     "slug": "jurixai",
     "name": "JurixAI",
-    "tagline": "Statute-grounded Indian legal intelligence & OCR",
+    "tagline": "Indian legal AI that cites real laws, not hallucinations",
     "year": 2026,
     "kind": "Product",
     "tag": "Flagship",
     "meta": "2026 · Legal RAG · FastAPI, ChromaDB, LangChain, Gemini API, React 19",
-    "award": "19 Statutes · 6,994 Vectors · 37 Tests",
-    "lede": "A statute-grounded legal intelligence assistant for Indian law covering 19 bare acts with OCR document review, trilingual outputs, and OAuth2 PKCE auth.",
+    "award": "19 Bare Acts · ~7K Legal Vectors · Trilingual OCR",
+    "lede": "Grounded across 19 Indian bare acts so every answer actually backs itself with real sections. Drop in messy legal PDFs or photos via OCR, ask in three languages, and get straight answers without the legalese headache.",
     "highlights": [
       "Grounded in **6,994 semantic chunks** across 19 Indian statutes (BNS 2023, BNSS Sec. 173, BSA 2023, IT Act 2000, Consumer Protection Act) indexed in ChromaDB.",
       "Reviews scanned FIRs, notices, and agreements using **Tesseract OCR** with automatic fallback for English and Hindi text.",
@@ -86,13 +86,13 @@
   {
     "slug": "roadguard-ai",
     "name": "RoadGuard AI",
-    "tagline": "Real-time pothole detection & automated maintenance reporting",
+    "tagline": "Spotting potholes in live video before they wreck your suspension",
     "year": 2026,
     "kind": "Product",
     "tag": "Award",
     "meta": "2026 · Computer Vision · YOLOv11, ByteTrack, FastAPI, WebSockets, Next.js",
     "award": "Finalist — Smart India Hackathon 2026",
-    "lede": "Sub-second live video inference on serverless CPU for pothole detection, severity classification, and automated maintenance dispatch.",
+    "lede": "Runs sub-second YOLOv11 inference on serverless CPU to catch potholes on road feeds, grade severity, estimate repair costs, and fire off maintenance reports automatically.",
     "highlights": [
       "Engineered for **< 1s live inference latency** on scale-to-zero serverless CPU container infrastructure.",
       "Solves MJPEG buffer bloat via **ZeroBufferFrameGrabber**, draining camera frames continuously and streaming ~15 FPS WebSockets.",
@@ -108,6 +108,12 @@
       "Supabase",
       "Azure Container Apps"
     ],
+    "images": [
+      "/work/roadguard-ai-1.jpeg",
+      "/work/roadguard-ai-2.png",
+      "/work/roadguard-ai-3.jpeg",
+      "/work/roadguard-ai-4.png"
+    ],
     "links": [
       {
         "label": "Demo",
@@ -122,44 +128,57 @@
   {
     "slug": "tars",
     "name": "TARS",
-    "tagline": "Voice-first multilingual order capture agent for FMCG field sales",
+    "tagline": "Voice-first AI billing & ERP for noisy Indian shops",
     "year": 2026,
     "kind": "System",
     "tag": "Flagship",
-    "meta": "2026 · Voice Agent · Gemini Live, FastAPI, WebSockets, SSE, SQLAlchemy",
-    "award": "Built for Google Gemini Hackathon · 191 Tests",
-    "lede": "Voice-driven order capture for 12M+ Indian kirana retail stores in Hinglish, Tanglish, and Marathi using Gemini Live bidirectional PCM audio.",
+    "meta": "2026 · Targeted AI Retail System · Gemini Live, FastAPI, Neon PostgreSQL, React PWA",
+    "award": "Live Production · Gemini Live Audio · Real-Time ERP",
+    "lede": "Shopkeepers just hold the mic and speak naturally in Hinglish, Tanglish, or Marathi — Gemini Live handles the messy audio while a strict backend checks stock, applies schemes, and outputs clean invoices or manager approvals in real time.",
     "highlights": [
-      "Treats **Gemini Live as an untrusted intent parser**; all mutations pass through a deterministic rules firewall with zero direct LLM-to-ERP writes.",
-      "Exact **integer paise arithmetic** across all pricing, schemes, stock, and credit evaluations—no floats for money.",
-      "Requires a **verified spoken confirmation** ('haan' / 'confirm') following an audio read-back before committing orders to ERP.",
-      "Phonetic FMCG catalog matching using **RapidFuzz** token_set_ratio with winner-gap confidence scoring for multi-dialect speech.",
-      "Comprehensive test suite of **184 backend pytest tests** plus 7 frontend tests with 31 source files verified under strict mypy."
+      "**Barge-in safe voice state machine** over `/ws/voice/{session_id}` with `OrderOrchestrator` continuity, Hold-to-Talk turn control, and transactional `CONFIRMING` → `DRAFT` rollback.",
+      "**Deterministic 10-table ERP engine** on Neon PostgreSQL (`psycopg` v3) enforcing SKU availability, trade schemes (`SCH-001`), credit ceilings, and manager approval routing with zero LLM math.",
+      "**Real-time SSE observability** streaming every orchestrator step, tool invocation, and rule evaluation over `/api/trace/stream` into a live Trace console.",
+      "**Dialect-aware serverless persistence** adapting between local SQLite and pooled Neon PostgreSQL, auto-seeding 30 retail outlets, catalog SKUs, and active schemes.",
+      "Verified by **202 backend pytest tests**, strict `mypy --strict` typing across all modules, `ruff` lint, and an automated 4-scene demo rehearsal (`rehearse_demo.py`)."
     ],
     "stack": [
       "Gemini Live",
       "FastAPI",
+      "Neon PostgreSQL",
       "SQLAlchemy 2.0",
       "React",
       "TypeScript",
-      "PWA"
+      "PWA",
+      "Docker",
+      "Azure Container Apps",
+      "Vercel"
+    ],
+    "images": [
+      "/work/tars-1.png",
+      "/work/tars-2.png",
+      "/work/tars-3.png"
     ],
     "links": [
       {
+        "label": "Demo",
+        "href": "https://tars-chi-nine.vercel.app"
+      },
+      {
         "label": "Repo",
-        "href": "https://github.com/tusharsingh-sde"
+        "href": "https://github.com/tusharsingh-sde/TARS"
       }
     ]
   },
   {
     "slug": "cloudmask-ai",
     "name": "CloudMask AI",
-    "tagline": "Multispectral satellite cloud segmentation workbench",
+    "tagline": "Teaching AI to tell clouds apart from snow from space",
     "year": 2026,
     "kind": "Research",
     "meta": "2026 · Geospatial AI · PyTorch, U-Net, FastAPI, React, Three.js, Docker",
     "award": "0.38% Snow False-Positive Rate",
-    "lede": "4-band Landsat 8 cloud segmentation separating reflective snow/ice from clouds using near-infrared spectrometry.",
+    "lede": "A 4-band Landsat 8 U-Net workbench that uses near-infrared bands to map actual cloud cover without getting tricked by bright snow or ice.",
     "highlights": [
       "Ingests **4 synchronized 16-bit Landsat 8 bands** (RGB + B05 Near-Infrared) to eliminate snow/cloud false positives (0.38% FP).",
       "PyTorch **4-channel U-Net** CPU inference with safe weights_only loading and radiometric normalization in memory.",
@@ -177,6 +196,12 @@
       "Azure Container Apps",
       "Vercel"
     ],
+    "images": [
+      "/work/cloudmask-ai-1.png",
+      "/work/cloudmask-ai-2.png",
+      "/work/cloudmask-ai-3.png",
+      "/work/cloudmask-ai-4.png"
+    ],
     "links": [
       {
         "label": "Demo",
@@ -191,12 +216,12 @@
   {
     "slug": "wastevisor",
     "name": "WasteVisor",
-    "tagline": "Guest-first AI household waste advisor",
+    "tagline": "Point your camera at household clutter before tossing it",
     "year": 2026,
     "kind": "Product",
     "meta": "2026 · Full-Stack AI · Next.js, FastAPI, Gemini Vision, Groq API, Neon PostgreSQL",
-    "award": "109 Tests + Evals Harness",
-    "lede": "Know before you throw: camera scanning for deterministic reuse, repair, resale, compost, and safe disposal guidance.",
+    "award": "Zero-Login · Vision AI · Custom Evals Harness",
+    "lede": "Zero sign-up needed — snap a photo of any item and get clear, no-guesswork calls on whether to reuse, repair, resell, compost, or safely bin it.",
     "highlights": [
       "Combines **Gemini Vision** condition identification with a deterministic YAML ranking and impact engine.",
       "Generates step-by-step DIY execution kits using **Groq API** with tight token budgets.",
@@ -213,6 +238,12 @@
       "Tailwind CSS",
       "Azure Container Apps"
     ],
+    "images": [
+      "/work/wastevisor-1.png",
+      "/work/wastevisor-2.png",
+      "/work/wastevisor-3.png",
+      "/work/wastevisor-4.png"
+    ],
     "links": [
       {
         "label": "Demo",
@@ -227,13 +258,13 @@
   {
     "slug": "hazardlens",
     "name": "HazardLens",
-    "tagline": "Enterprise NVR & real-time threat detection console",
+    "tagline": "Live CCTV monitoring for fire, smoke, and crowd surges",
     "year": 2026,
     "kind": "System",
     "tag": "Award",
     "meta": "2026 · Edge AI · YOLOv8, OpenCV, Streamlit, Nginx, Edge-TTS, Docker",
     "award": "Finalist — Microsoft Build With Bharat 1.0",
-    "lede": "Enterprise NVR console pairing dual YOLOv8 fire/smoke and crowd surge detection with decoupled native MJPEG streaming.",
+    "lede": "Runs dual YOLOv8 models over decoupled MJPEG streams to catch fire, smoke, or sudden crowd build-ups in real time and fire off alerts before things escalate.",
     "highlights": [
       "Decouples **native MJPEG streaming (12-15 FPS)** from Streamlit via a single-port Nginx reverse proxy.",
       "Runs dual YOLOv8 models concurrently on CPU for **fire/smoke detection** (conf >= 0.85) and crowd density tracking.",
@@ -251,6 +282,11 @@
       "Azure Container Apps",
       "Pytest"
     ],
+    "images": [
+      "/work/hazardlens-1.jpg",
+      "/work/hazardlens-2.png",
+      "/work/hazardlens-3.png"
+    ],
     "links": [
       {
         "label": "Demo",
@@ -265,13 +301,13 @@
   {
     "slug": "ase-antriksha",
     "name": "Antriksha Search Engine",
-    "tagline": "Cross-modal satellite image retrieval with RemoteCLIP & FAISS",
+    "tagline": "Search 16,000+ satellite images just by describing them",
     "year": 2026,
     "kind": "Research",
     "tag": "Award",
     "meta": "2026 · Geospatial Search · RemoteCLIP, FAISS, PyTorch, Streamlit",
     "award": "Round 1 Completed — ISRO Bharatiya Antariksh Hackathon 2026",
-    "lede": "Cross-modal satellite image retrieval across 16,000+ SAR and Optical satellite images using natural language text or image queries.",
+    "lede": "Powered by RemoteCLIP and FAISS so you can dig through massive SAR and optical satellite datasets using plain English queries — or by dropping in a reference image.",
     "highlights": [
       "Embeds queries and gallery images into a shared **512-D vector space** using RemoteCLIP (ViT-B/32) fine-tuned for remote sensing.",
       "Sub-100ms nearest neighbor search across **16,000+ satellite images** using FAISS IndexFlatL2.",

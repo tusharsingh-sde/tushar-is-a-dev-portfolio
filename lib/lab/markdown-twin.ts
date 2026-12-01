@@ -23,7 +23,7 @@ import profileData from '../../content/data/profile.json' with { type: 'json' }
 import projectsData from '../../content/data/projects.json' with { type: 'json' }
 import siteData from '../../content/data/site.json' with { type: 'json' }
 import stackData from '../../content/data/stack.json' with { type: 'json' }
-import type { Profile, Project } from '../../content/types.ts'
+import type { Education, Job, Profile, Project } from '../../content/types.ts'
 import { mobile } from '../../content/mobile.ts'
 import { SITE_URL } from '../site.ts'
 import * as active from './content.ts'
@@ -54,7 +54,11 @@ type Copy = Record<string, string>
 const profile = profileData.profile as unknown as Profile
 const site = siteData
 const projects = ([...projectsData].sort((a, b) => b.year - a.year) as unknown) as Project[]
-const { jobs, education, awards } = experienceData
+const { jobs, education, awards } = experienceData as unknown as {
+  jobs: readonly Job[]
+  education: readonly Education[]
+  awards: readonly { title: string; event: string }[]
+}
 
 const activeLab: LabApi = active
 
@@ -78,8 +82,10 @@ const head = (copy: Copy, title: string, lede: string | undefined, pagePath: str
 function homeTwin(copy: Copy): string {
   const { lead, emphasis, tail } = site.headline
   const where = [profile.location, profile.availability || site.openTo].filter(Boolean).join(' · ')
-  const job = (j: (typeof jobs)[number]) =>
-    blocks(`### ${j.role}, ${j.company}`, [j.period, j.meta?.split(' · ')[1]].filter(Boolean).join(' · '), j.lede, list(j.highlights), j.stack.length ? `*${j.stack.join(' · ')}*` : '')
+  const job = (j: (typeof jobs)[number]) => {
+    const pills = j.tags?.length ? j.tags : j.stack
+    return blocks(`### ${j.role}, ${j.company}`, [j.period, j.meta?.split(' · ')[1]].filter(Boolean).join(' · '), j.lede, list(j.highlights), pills.length ? `*${pills.join(' · ')}*` : '')
+  }
   const project = (p: (typeof projects)[number]) =>
     blocks(`### ${link(p.name, `/work/${p.slug}`)}`, `${p.year} · ${p.kind}`, p.tagline, p.lede, p.award && `🏆 ${p.award}`)
   return blocks(

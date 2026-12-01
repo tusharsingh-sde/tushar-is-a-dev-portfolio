@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Script from 'next/script'
 
 import { buildCards } from '@/components/apps/build-cards'
 import { Desktop } from '@/components/desktop/desktop'
@@ -83,7 +84,7 @@ export default async function Page() {
   return (
     <main>
       {/* a hello for whoever opens devtools; the copy is content/console.ts */}
-      <script async dangerouslySetInnerHTML={{ __html: consoleHelloScript }} suppressHydrationWarning />
+      <Script id="console-hello" strategy="afterInteractive" dangerouslySetInnerHTML={{ __html: consoleHelloScript }} />
       {/* counts the visit through the site's one admission gate, as `/` does */}
       <VisitPing />
       {/*
