@@ -36,15 +36,15 @@ export function validateContent(): void {
   // a warning (a real link with no unfurl yet) is printed and never fails the build
   for (const w of warnings) console.warn(`Lab content warning: ${w.file}: ${w.path}: ${w.message}`)
 
-  // the demo set, whichever is active
-  for (const i of validateLabSets({ sets: ['demo'] })) {
+  // the real Lab set
+  for (const i of validateLabSets({ sets: ['real'] })) {
     if (!i.warning) errors.push(formatLabIssue(i))
     else console.warn(`Lab content warning: ${formatLabIssue(i)}`)
   }
   // and every body through the pipeline that renders it, which `content:check` (plain Node) cannot
   // load: a body it cannot parse (an unknown directive, an image with no size, a link left open)
   // fails the build rather than the page
-  for (const name of ['real', 'demo'] as const) {
+  for (const name of ['real'] as const) {
     const set = loadSet(name)
     for (const [id, md] of Object.entries(set.bodies)) {
       try {

@@ -32,7 +32,7 @@ export interface PersonInput {
   description?: string
   /** An absolute image URL. */
   image?: string
-  /** A place, as written: "Bareilly, India". */
+  /** A place, as written: "Meerut, India". */
   location?: string
   /** Profiles elsewhere. Anything that is not http(s) (a `mailto:`) is left out. */
   sameAs?: readonly string[]

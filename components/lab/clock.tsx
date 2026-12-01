@@ -2,14 +2,14 @@
 
 import { useSyncExternalStore } from 'react'
 
-import { bareillyTime } from '@/lib/lab/view'
+import { localTime } from '@/lib/lab/view'
 
 let now = ''
 const listeners = new Set<() => void>()
 let timer: ReturnType<typeof setTimeout> | undefined
 
 function tick() {
-  now = bareillyTime()
+  now = localTime()
   for (const l of listeners) l()
   timer = setTimeout(tick, 60_000 - (Date.now() % 60_000) + 50)
 }
@@ -23,7 +23,7 @@ function subscribe(l: () => void) {
 }
 
 /**
- * The time in Bareilly, beside the city's name in the footer. The server renders no time (it
+ * The local time (Asia/Kolkata), beside the city's name in the footer. The server renders no time (it
  * would be the build's), so the first client render agrees with the HTML and the time appears
  * after hydration, ticking on the minute.
  */

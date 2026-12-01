@@ -6,7 +6,7 @@ import { seal, unseal, type Session } from './session.ts'
 
 const SECRET = 'x'.repeat(40)
 const NOW = 1_800_000_000_000
-const s: Session = { token: 'ghu_abc', userId: 42, login: 'aahil', exp: NOW + 60_000 }
+const s: Session = { token: 'ghu_abc', userId: 42, login: 'tushar', exp: NOW + 60_000 }
 
 test('seal then unseal returns the session', async () => {
   assert.deepEqual(await unseal(await seal(s, SECRET), SECRET, NOW), s)
@@ -59,7 +59,7 @@ for (const key of Object.keys(ENV)) {
 }
 
 test('a non-numeric user id turns the editor off', () => {
-  assert.equal(editConfig({ ...ENV, EDIT_ALLOWED_USER_ID: 'aahil-khan' }), null)
+  assert.equal(editConfig({ ...ENV, EDIT_ALLOWED_USER_ID: 'not-a-number' }), null)
 })
 
 test('a short session secret turns the editor off', () => {

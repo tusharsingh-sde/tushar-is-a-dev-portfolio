@@ -171,7 +171,7 @@ export const DEFAULT_THEME = 'cream'
 /** Emitted into the document as one stylesheet. Themes are data; this is the only renderer. */
 export function themeCss(): string {
   return allThemes
-    .map(({ id, tokens: k }) =>
+    .map(({ id, dark, tokens: k }) =>
       `[data-theme="${id}"]{` +
       [
         `--canvas-base:${k.canvas}`,
@@ -188,6 +188,7 @@ export function themeCss(): string {
         `--shadow-ink:${k.shadowInk}`,
         `--hair:${k.hair}`,
         `--mark:${k.mark}`,
+        `--grain-opacity:${dark ? '0.025' : '0.035'}`,
       ].join(';') +
       `}`,
     )

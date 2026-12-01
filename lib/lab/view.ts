@@ -40,13 +40,13 @@ export function formatDay(iso: string, today: string): string {
   return y === today.slice(0, 4) ? day : `${day}${NBSP}${y}`
 }
 
-/** Today in Bareilly, `YYYY-MM-DD`: the Lab's clock (types.ts, `IsoDate`). */
-export function bareillyToday(now: Date = new Date()): string {
+/** Today in Asia/Kolkata, `YYYY-MM-DD`: the Lab's clock (types.ts, `IsoDate`). */
+export function localToday(now: Date = new Date()): string {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit' }).format(now)
 }
 
-/** The time in Bareilly, `HH:MM`, 24-hour. */
-export function bareillyTime(now: Date = new Date()): string {
+/** The time in Asia/Kolkata, `HH:MM`, 24-hour. */
+export function localTime(now: Date = new Date()): string {
   return new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: false }).format(now)
 }
 

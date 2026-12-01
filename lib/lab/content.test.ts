@@ -154,7 +154,7 @@ test('readTime: 220 words a minute, at least 1', () => {
 })
 
 test('the fixture loads only when asked, and every fixture id starts fx-', () => {
-  for (const name of ['real', 'demo'] as const) {
+  for (const name of ['real'] as const) {
     const plain = loadSet(name)
     assert.ok(!JSON.stringify(plain.lab).includes('fx-'), `${name}: no fixture id without the fixture`)
     const fx = loadSet(name, { fixture: true })

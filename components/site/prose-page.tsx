@@ -4,6 +4,7 @@ import type { ReactNode } from 'react'
 
 import { DocBar, DocFoot } from '@/components/site/doc'
 import { site } from '@/content'
+import { siteFontVars } from '@/lib/site-fonts'
 import { getLab } from '@/lib/lab/content'
 import { renderBody } from '@/lib/lab/markdown/pipeline'
 import {
@@ -114,7 +115,7 @@ export async function ProsePage({ name }: { name: PageName }) {
   })
 
   return (
-    <main data-scroll-page className="site" data-prose-page={name}>
+    <main data-scroll-page className={`site ${siteFontVars}`} data-prose-page={name}>
       <DocBar back={home} />
 
       <article className="doc prose-page">

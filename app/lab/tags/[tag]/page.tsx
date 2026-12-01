@@ -7,7 +7,7 @@ import { getLab, routes } from '@/lib/lab/content'
 import { counted, tagged } from '@/lib/lab/lists'
 import { labBreadcrumbLd, labMetadata } from '@/lib/lab/seo'
 import { jsonLd } from '@/lib/seo/json-ld'
-import { bareillyToday, fill } from '@/lib/lab/view'
+import { fill, localToday } from '@/lib/lab/view'
 
 /** One tag: `/lab/tags/<tag>` (API.md §3), for every tag at least one entry carries. */
 export const dynamicParams = false
@@ -45,7 +45,7 @@ export default async function TagPage({ params }: { params: Params }) {
   const tag = tagOf(id)
   if (!tag) notFound()
   const { copy, entries, tags } = getLab()
-  const today = bareillyToday()
+  const today = localToday()
   const rows = tagged(entries, tag.id)
   const used = new Set(tagRoutes().map((r) => r.path.split('/')[3]))
   const others = tags.filter((t) => t.id !== tag.id && used.has(t.id))

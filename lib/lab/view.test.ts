@@ -78,8 +78,8 @@ test('dotX rides the trail’s end but stays clear of the mark and the edge', ()
 })
 
 test('shareUrls encode the canonical URL', () => {
-  const s = shareUrls('https://aahil-khan.xyz/lab/a b', 'T & U')
-  assert.ok(s.x.includes('url=https%3A%2F%2Faahil-khan.xyz%2Flab%2Fa%20b'))
+  const s = shareUrls('https://example.com/lab/a b', 'T & U')
+  assert.ok(s.x.includes('url=https%3A%2F%2Fexample.com%2Flab%2Fa%20b'))
   assert.ok(s.x.includes('text=T%20%26%20U'))
   assert.ok(s.linkedin.startsWith('https://www.linkedin.com/sharing/share-offsite/?url=https%3A'))
 })

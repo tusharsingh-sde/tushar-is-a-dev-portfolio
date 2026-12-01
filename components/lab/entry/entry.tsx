@@ -18,7 +18,7 @@ import { canonicalUrl } from '@/lib/lab/seo'
 import type { Entry } from '@/lib/lab/types'
 import { plainInline } from '@/lib/lab/text'
 import { viewerCopy } from '@/lib/lab/viewer'
-import { bareillyToday, formatDay, kindWords, pad2, resolveLead } from '@/lib/lab/view'
+import { formatDay, kindWords, localToday, pad2, resolveLead } from '@/lib/lab/view'
 
 /** Inline Markdown (a key line, an opening) rendered the way bodies are, links and all. */
 async function inline(md: string, e: Entry) {
@@ -46,7 +46,7 @@ const isOut = (e: Entry) => !e.draft && e.published !== null
 export async function EntryPage({ entry: e }: { entry: Entry }) {
   const lab = getLab()
   const { copy } = lab
-  const today = bareillyToday()
+  const today = localToday()
   const byId = new Map(lab.entries.map((x) => [x.id, x]))
   const path = pathOf(e)
   const url = canonicalUrl(path)

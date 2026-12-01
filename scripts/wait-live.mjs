@@ -15,7 +15,7 @@
 import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 
-const BASE = (process.env.LIVE_URL || 'https://www.aahil-khan.xyz').replace(/\/+$/, '')
+const BASE = (process.env.LIVE_URL || 'https://tushar-is-a-dev-portfolio.vercel.app').replace(/\/+$/, '')
 const POLL_MS = 10_000
 const TIMEOUT_MS = 10 * 60_000
 const SMOKE_TIMEOUT_MS = 45_000

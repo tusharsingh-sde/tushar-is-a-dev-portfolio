@@ -7,7 +7,7 @@ import { getLab, homeBands, latest, pathOf } from '@/lib/lab/content'
 import { noun, onePerFamily } from '@/lib/lab/lists'
 import { plainInline } from '@/lib/lab/text'
 import type { Entry } from '@/lib/lab/types'
-import { bareillyToday, formatDay, kindWords } from '@/lib/lab/view'
+import { formatDay, kindWords, localToday } from '@/lib/lab/view'
 import { labPublic } from '@/lib/lab/visibility'
 
 /**
@@ -56,7 +56,7 @@ const sectionTitle = (id: string) => getLab().sections.find((s) => s.id === id)?
  * `/`'s From the Lab band: the three newest entries of any kind, at most one per series or study
  * (a chapter stands for its series), and every shown section.
  */
-export function bandDoor(today = bareillyToday()) {
+export function bandDoor(today = localToday()) {
   const { copy } = getLab()
   return {
     latest: onePerFamily(latest(Infinity), 3).map((e) => ({ ...door(e, today), section: sectionTitle(e.section) })),
@@ -69,7 +69,7 @@ export function bandDoor(today = bareillyToday()) {
 }
 
 /** The canvas's Lab window: each shown section with its two newest top-level entries. */
-export function windowDoor(today = bareillyToday()) {
+export function windowDoor(today = localToday()) {
   return homeBands().map((b) => ({
     href: `/lab/${b.section.id}`,
     title: b.section.title,

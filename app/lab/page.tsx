@@ -8,7 +8,7 @@ import { Name } from '@/components/lab/name'
 import { profile } from '@/content'
 import { getLab, homeBands, latest, routes } from '@/lib/lab/content'
 import { labMetadata } from '@/lib/lab/seo'
-import { bareillyToday, fill } from '@/lib/lab/view'
+import { fill, localToday } from '@/lib/lab/view'
 
 import '@/components/lab/lists/lists.css'
 
@@ -27,7 +27,7 @@ export default function LabHome() {
   const { copy, entries } = getLab()
   const bands = homeBands()
   const newest = latest(6)
-  const today = bareillyToday()
+  const today = localToday()
   const all = routes().filter((r) => r.kind === 'entry').length
   const [before, after = ''] = copy.homeIntro.split('{name}')
   return (

@@ -22,7 +22,7 @@
 }
 .site .prose h2 + * { margin-top: 0.9rem; }
 
-.site .prose p { max-width: 64ch; }
+.site .prose p { max-width: 64ch; text-wrap: pretty; }
 .site .prose a {
   color: var(--ink);
   text-decoration: underline;
@@ -34,7 +34,7 @@
 .site .prose a:hover { text-decoration-color: var(--ink); }
 
 .site .prose code {
-  font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: 0.9em;
   overflow-wrap: anywhere;
 }

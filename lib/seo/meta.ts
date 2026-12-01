@@ -42,7 +42,7 @@ export function pageMeta({
   type = 'website',
   ownImage = false,
 }: {
-  /** The page's path, `/` or `/work/konta`. */
+  /** The page's path, `/` or `/work/savageops`. */
   path: string
   /** The tab title. */
   title: string

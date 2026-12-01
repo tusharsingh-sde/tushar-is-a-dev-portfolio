@@ -46,6 +46,8 @@
   --overlay-top: 78px;
   --overlay-bottom: 108px;
 
+  --grain-opacity: 0.035;
+
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -57,7 +59,9 @@
   --color-ink-subtle: var(--ink-subtle);
   --color-accent: var(--accent);
   --color-line: var(--border);
-  --font-sans: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-sans: var(--font-site-sans, var(--font-space-grotesk)), system-ui, sans-serif;
+  --font-mono: var(--font-site-mono, ui-monospace), ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
 }
 
 * {

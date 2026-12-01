@@ -44,7 +44,7 @@ export const metadata: Metadata = {
 const LABELS = new Map([...apps, labApp, ...externalApps].map((a) => [a.id, a.label]))
 const PROJECT_NAMES = new Map(projects.map((p) => [p.slug, p.name]))
 
-/** `project:konta` → `Konta · project`, so the table reads without decoding ids. */
+/** `project:savageops` → `SavageOps · project`, so the table reads without decoding ids. */
 function labelFor(id: string): { name: string; kind: string } {
   const dock = LABELS.get(id)
   if (dock) return { name: dock, kind: 'card' }

@@ -6,6 +6,7 @@ import { profile, projects, site } from '@/content'
 import { itemListLd, jsonLd } from '@/lib/seo/json-ld'
 import { pageMeta } from '@/lib/seo/meta'
 import { SITE_URL } from '@/lib/site'
+import { siteFontVars } from '@/lib/site-fonts'
 
 import '../desktop.css'
 import '../site.css'
@@ -14,7 +15,7 @@ import '../site.css'
  * The index for the per-project pages.
  *
  * Here so the project pages are reachable by a crawler from somewhere other than the sitemap,
- * and so `/work/konta` has a parent to go up to.
+ * and so `/work/savageops` has a parent to go up to.
  *
  * Its back link used to read "← the interactive version" and point at `/`. That was accurate
  * when `/` was the canvas; once the canvas moved to `/canvas` the label promised the desk and
@@ -34,7 +35,7 @@ export default function WorkIndex() {
   const list = itemListLd(sorted.map((p) => ({ name: p.name, url: `${SITE_URL}/work/${p.slug}` })))
 
   return (
-    <main data-scroll-page className="site">
+    <main data-scroll-page className={`site ${siteFontVars}`}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLd(list) }}

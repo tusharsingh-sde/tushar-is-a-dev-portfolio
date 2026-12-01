@@ -4,11 +4,11 @@ import { test } from 'node:test'
 import { bodyPath, loadSet } from '../lab/content.ts'
 import { checkPath, fieldPathOf, isEggPhoto, isEggPhotoPath, labBodyPath, repoPathOf } from './paths.ts'
 
-test('the editor places every body where the loaders read it (the demo set, through both rules)', () => {
-  const demo = loadSet('demo')
-  const byId = new Map(demo.lab.entries.map((e) => [e.id, e as never]))
-  assert.ok(demo.lab.entries.length > 5)
-  for (const e of demo.lab.entries)
+test('the editor places every body where the loaders read it (through both rules)', () => {
+  const real = loadSet('real', { fixture: true })
+  const byId = new Map(real.lab.entries.map((e) => [e.id, e as never]))
+  assert.ok(real.lab.entries.length > 5)
+  for (const e of real.lab.entries)
     assert.equal(labBodyPath(e as never, byId).replace(/^content\/lab\//, ''), bodyPath(e, byId))
 })
 

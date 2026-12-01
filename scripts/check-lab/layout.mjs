@@ -140,7 +140,7 @@ export const tagOf = (route, width, look) => `${route.path} @${width}${look ? ` 
 /** The canonical origin, from lib/site.ts. */
 export function siteUrl(root) {
   const src = fs.readFileSync(path.join(root, 'lib/site.ts'), 'utf8')
-  return src.match(/SITE_URL\s*=\s*['"]([^'"]+)['"]/)?.[1]?.replace(/\/$/, '') ?? 'https://aahil-khan.xyz'
+  return src.match(/SITE_URL\s*=\s*['"]([^'"]+)['"]/)?.[1]?.replace(/\/$/, '') ?? 'https://tushar-is-a-dev-portfolio.vercel.app'
 }
 
 /** content/data/lab.json's copy. */

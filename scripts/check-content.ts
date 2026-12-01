@@ -27,11 +27,10 @@ try {
   process.exit(1)
 }
 
-// the site and the real Lab set, through the rules every /edit save runs; the demo set, which
-// /edit never writes, through validateLab directly
+// the site and the real Lab set, through the rules every /edit save runs
 const { issues, warnings } = validateAll(set, (p) => existsSync(path.join(root, repoPathOf(p))))
 for (const w of warnings) console.warn(`  ! ${w.file ?? 'content/data'}: ${w.path}: ${w.message}`)
-const all = validateLabSets({ root, sets: ['demo'] })
+const all = validateLabSets({ root, sets: ['real'] })
 // a real link with no unfurl yet is a warning: printed, never a failure
 const lab = all.filter((i) => !i.warning)
 for (const i of all.filter((i) => i.warning)) console.warn(`  ! ${formatLabIssue(i)}`)

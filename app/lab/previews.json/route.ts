@@ -1,6 +1,6 @@
 import { bodyOf, getLab, pathOf } from '@/lib/lab/content'
 import { buildPreviewData } from '@/lib/lab/preview/build'
-import { bareillyToday } from '@/lib/lab/view'
+import { localToday } from '@/lib/lab/view'
 
 /**
  * `/lab/previews.json`: what the previews' cards are made of (terms, tags, the entries' window
@@ -12,5 +12,5 @@ import { bareillyToday } from '@/lib/lab/view'
 export const dynamic = 'force-static'
 
 export function GET() {
-  return Response.json(buildPreviewData({ lab: getLab(), pathOf, bodyOf, today: bareillyToday() }))
+  return Response.json(buildPreviewData({ lab: getLab(), pathOf, bodyOf, today: localToday() }))
 }

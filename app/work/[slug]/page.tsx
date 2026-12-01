@@ -9,6 +9,7 @@ import { profile, projects, site } from '@/content'
 import { jsonLd, projectLd } from '@/lib/seo/json-ld'
 import { pageMeta } from '@/lib/seo/meta'
 import { SITE_URL } from '@/lib/site'
+import { siteFontVars } from '@/lib/site-fonts'
 
 import '../../desktop.css'
 import '../../site.css'
@@ -78,7 +79,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   })
 
   return (
-    <main data-scroll-page className="site">
+    <main data-scroll-page className={`site ${siteFontVars}`}>
       {/*
         * Generated from content, which is edited at /edit: jsonLd() escapes <, so a field holding
         * </script> cannot end the script early.

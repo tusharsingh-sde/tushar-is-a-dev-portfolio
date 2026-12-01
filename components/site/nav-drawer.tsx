@@ -5,6 +5,7 @@ import { createPortal } from 'react-dom'
 import Link from 'next/link'
 
 import { site } from '@/content'
+import { siteFontVars } from '@/lib/site-fonts'
 
 /**
  * The phone navigation.
@@ -94,7 +95,7 @@ export function NavDrawer({ lab = false, canvas = false }: { lab?: boolean; canv
              * stopped matching and it rendered as a 428×48 strip. `display: contents` keeps the
              * class in the ancestor chain without adding a box.
              */
-            <div className="site drawer__root" data-open={open ? '1' : '0'}>
+            <div className={`site drawer__root ${siteFontVars}`} data-open={open ? '1' : '0'}>
           {/* the scrim is a button so a tap outside closes, and so it is skipped by tab */}
           <button
             type="button"

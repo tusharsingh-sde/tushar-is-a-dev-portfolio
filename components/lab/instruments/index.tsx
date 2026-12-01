@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 import { getLab, pathOf } from '@/lib/lab/content'
 import { ITEMS, type Item } from '@/lib/lab/haggle'
 import type { Entry, Figure as FigureData, LeadName, StudyData } from '@/lib/lab/types'
-import { bareillyToday, fill, formatDay } from '@/lib/lab/view'
+import { fill, formatDay, localToday } from '@/lib/lab/view'
 
 import { BeforeAfter } from './before-after'
 import { Board } from './board'
@@ -166,7 +166,7 @@ function topicNotes(studyId: string): Record<string, { href: string; id: string 
 const statusWords = (c: Copy) => Object.fromEntries(['done', 'doing', 'todo', 'parked', 'later'].map((s) => [s, c[`status${s[0].toUpperCase()}${s.slice(1)}`] ?? s]))
 
 export function Lead({ entry: e, name, copy, figures, study, chapters, rendered }: LeadProps) {
-  const today = bareillyToday()
+  const today = localToday()
   switch (name) {
     case 'board':
       return study ? (

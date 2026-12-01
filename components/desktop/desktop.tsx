@@ -769,7 +769,7 @@ function CanvasDesktop({ cards, dock, dockEntries, externals, bootIds, hero, her
   )
 
   /*
-   * Arriving on `/?card=project:konta` — the inbound half of the deep link.
+   * Arriving on `/?card=project:savageops` — the inbound half of the deep link.
    *
    * Waits for `ready`, because opening a card needs its measured height and a settled camera;
    * run any earlier and the card is placed against a viewport the boot layout is about to

@@ -15,7 +15,7 @@ export interface GotoItem {
  * The "Go to" dropdown in the top pill: everything currently on the canvas, one click to pan to it.
  *
  * The canvas is infinite and cards get dragged, dealt randomly and flung about by arrangements,
- * so "where did Konta go" is a question the chrome could not answer without opening the command
+ * so "where did SavageOps go" is a question the chrome could not answer without opening the command
  * palette and knowing it existed. This is that answer, in the place people already look.
  *
  * It reuses `.arrange`'s wrapper and menu classes deliberately — the open/close animation there

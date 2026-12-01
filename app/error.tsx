@@ -5,6 +5,7 @@ import { useEffect } from 'react'
 
 import { DocBar, DocFoot } from '@/components/site/doc'
 import { errors } from '@/content/errors'
+import { siteFontVars } from '@/lib/site-fonts'
 
 import './desktop.css'
 import './site.css'
@@ -29,7 +30,7 @@ export default function ErrorPage({ error, retry }: { error: unknown; retry: () 
   }, [error])
 
   return (
-    <main data-scroll-page className="site" data-error-page="500">
+    <main data-scroll-page className={`site ${siteFontVars}`} data-error-page="500">
       <DocBar back={home} />
 
       <div className="doc errpage">

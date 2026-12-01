@@ -10,7 +10,6 @@ import type { StudyData } from '../types.ts'
 import { boardMove, boardRows, defaultTopic, topicFill } from './board.ts'
 import { passAt, passHat, pct } from './passk.ts'
 import { listMove } from './scenarios.ts'
-import { DEMO_CONTENT } from '../visibility.ts'
 import { INSTRUMENT_SCHEMAS } from './schemas.ts'
 
 const t = (id: string, track: string, status: StudyData['topics'][number]['status'] = 'todo', finished: string | null = null) => ({ id, track, topic: id, phase: 'p', est: 4, spent: 1, status, finished })
@@ -80,7 +79,7 @@ test('pass@k and pass^k: the note’s own numbers', () => {
   for (let k = 1; k <= 8; k++) assert.ok(passAt(0.7, k) >= passHat(0.7, k))
 })
 
-for (const set of ['content/data/lab-figures.json', `${DEMO_CONTENT}/lab-figures.json`]) {
+for (const set of ['content/data/lab-figures.json']) {
   test(`every figure in ${set} has its instrument’s shape`, () => {
     const figures = JSON.parse(readFileSync(set, 'utf8')) as Record<string, { instrument: string; data: Record<string, unknown> }>
     for (const [id, f] of Object.entries(figures)) {

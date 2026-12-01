@@ -14,11 +14,11 @@ export interface EditConfig {
   secret: string
   /** Numeric GitHub user id — never the login, which can be renamed and re-registered. */
   allowedUserId: number
-  /** Public origin of the site, e.g. https://portfolio-redesign.aahil-khan.xyz */
+  /** Public origin of the site, e.g. https://tushar-is-a-dev-portfolio.vercel.app */
   origin: string
 }
 
-export const REPO = { owner: 'aahil-khan', repo: 'portfolio-canvas', branch: 'main' } as const
+export const REPO = { owner: 'tusharsingh-sde', repo: 'tushar-is-a-dev-portfolio', branch: 'main' } as const
 
 /** A session lasts at most this long, whatever GitHub says the token is good for. */
 export const SESSION_MS = 8 * 3600 * 1000

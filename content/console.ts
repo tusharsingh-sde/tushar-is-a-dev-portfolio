@@ -8,5 +8,5 @@ export const consoleHello = {
     'Hello, fellow tinkerer. The code behind this site is open source (MIT): read it, learn from it, lift pieces of it.',
     "One ask: build on it as inspiration, but please don't ship a 1:1 copy with your own content swapped in.",
   ],
-  link: 'https://github.com/aahil-khan/portfolio-canvas#building-on-this',
+  link: 'https://github.com/tusharsingh-sde/tushar-is-a-dev-portfolio#building-on-this',
 }

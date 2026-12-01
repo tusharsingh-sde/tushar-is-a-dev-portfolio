@@ -10,7 +10,7 @@ import { holdsLine, sectionGroups, splitLink, stripOf } from '@/lib/lab/lists'
 import { labBreadcrumbLd, labMetadata } from '@/lib/lab/seo'
 import { jsonLd } from '@/lib/seo/json-ld'
 import type { Kind } from '@/lib/lab/types'
-import { bareillyToday, fill } from '@/lib/lab/view'
+import { fill, localToday } from '@/lib/lab/view'
 
 /** A section: `/lab/<section>` (API.md §3), one for every section with a top-level entry. */
 export const dynamicParams = false
@@ -46,7 +46,7 @@ export default async function SectionPage({ params }: { params: Params }) {
   if (!section) notFound()
   const lab = getLab()
   const { copy } = lab
-  const today = bareillyToday()
+  const today = localToday()
   const groups = sectionGroups(lab.entries, section.id)
   const all = groups.flatMap((g) => [g.entry, ...g.kids])
   const start = newHere(section.id)

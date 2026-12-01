@@ -7,6 +7,7 @@ import { useGSAP } from '@gsap/react'
 import Lenis from 'lenis'
 
 import { prefersReducedMotion, hasFinePointer, SITE_MEDIA } from '@/lib/site-motion'
+import { siteFontVars } from '@/lib/site-fonts'
 
 gsap.registerPlugin(useGSAP, ScrollTrigger)
 
@@ -376,7 +377,7 @@ export function SiteMotion({ children }: { children: ReactNode }) {
   )
 
   return (
-    <div ref={root} data-scroll-page className="site">
+    <div ref={root} data-scroll-page className={`site ${siteFontVars}`}>
       {children}
     </div>
   )
