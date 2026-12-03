@@ -41,6 +41,9 @@ export const metadata: Metadata = {
   // it; in a tab strip it is truncated to noise long before the interesting half is reached.
   title: profile.name,
   description: profile.intro,
+  verification: {
+    google: 'F5TGB9jysqn9eS2byZ-TGyFVWJ-Yw-4HrvwQF2PAdFE',
+  },
   /*
    * The defaults for a page that states none of its own: the 404, the error page. Every
    * indexable page builds all of these through `pageMeta()` (lib/seo/meta.ts), because Next

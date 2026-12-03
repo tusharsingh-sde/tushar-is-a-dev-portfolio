@@ -14,7 +14,7 @@ export interface EditConfig {
   secret: string
   /** Numeric GitHub user id — never the login, which can be renamed and re-registered. */
   allowedUserId: number
-  /** Public origin of the site, e.g. https://tushar-is-a-dev-portfolio.vercel.app */
+  /** Public origin of the site, e.g. https://tusharsingh.is-a.dev */
   origin: string
 }
 

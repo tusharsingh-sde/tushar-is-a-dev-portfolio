@@ -81,9 +81,8 @@ export async function Contributions() {
                     height={CELL - 2 * HALF}
                     rx={RADIUS - HALF}
                     data-l={c.level}
-                  >
-                    <title>{daySentence(c.count, c.date, home.day)}</title>
-                  </rect>
+                    aria-label={daySentence(c.count, c.date, home.day)}
+                  />
                 ))}
               </svg>
             </div>

@@ -39,7 +39,7 @@ export function ContribHover({ weeks, children }: { weeks: number; children: Rea
     for (const rect of svg.querySelectorAll('rect')) {
       const week = Math.floor(Number(rect.getAttribute('x')) / STEP)
       const day = Math.floor(Number(rect.getAttribute('y')) / STEP)
-      said.set(`${week},${day}`, rect.querySelector('title')?.textContent ?? '')
+      said.set(`${week},${day}`, rect.getAttribute('aria-label') ?? rect.querySelector('title')?.textContent ?? '')
     }
 
     let shown: string | null = null

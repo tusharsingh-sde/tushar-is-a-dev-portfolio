@@ -56,7 +56,15 @@ const nextConfig: NextConfig = {
   },
 
   async redirects() {
-    return [{ source: '/resume', destination: '/', permanent: true }]
+    return [
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'tushar-is-a-dev-portfolio.vercel.app' }],
+        destination: 'https://tusharsingh.is-a.dev/:path*',
+        permanent: true,
+      },
+      { source: '/resume', destination: '/', permanent: true },
+    ]
   },
 
   /*

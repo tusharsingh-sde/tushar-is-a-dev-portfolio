@@ -15,7 +15,11 @@
 import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 
-const BASE = (process.env.LIVE_URL || 'https://tushar-is-a-dev-portfolio.vercel.app').replace(/\/+$/, '')
+const SITE_URL =
+  readFileSync(new URL('../lib/site.ts', import.meta.url), 'utf8')
+    .match(/SITE_URL\s*=\s*['"]([^'"]+)['"]/)?.[1]
+    ?.replace(/\/+$/, '') ?? 'https://tusharsingh.is-a.dev'
+const BASE = (process.env.LIVE_URL || SITE_URL).replace(/\/+$/, '')
 const POLL_MS = 10_000
 const TIMEOUT_MS = 10 * 60_000
 const SMOKE_TIMEOUT_MS = 45_000
