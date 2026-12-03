@@ -6,12 +6,11 @@ import { Shots } from '@/components/site/shots'
 import { buildFor } from '@/lib/lab/doors'
 import { rich } from '@/lib/rich'
 import { profile, projects, site } from '@/content'
-import { jsonLd, projectLd } from '@/lib/seo/json-ld'
+import { breadcrumbLd, jsonLd, projectLd } from '@/lib/seo/json-ld'
 import { pageMeta } from '@/lib/seo/meta'
 import { SITE_URL } from '@/lib/site'
 import { siteFontVars } from '@/lib/site-fonts'
 
-import '../../desktop.css'
 import '../../site.css'
 
 /*
@@ -37,6 +36,49 @@ export function generateStaticParams() {
 
 const find = (slug: string) => projects.find((p) => p.slug === slug)
 
+const PROJECT_SEO: Record<string, { title: string; description: string }> = {
+  savageops: {
+    title: 'SavageOps — Autonomous AI SRE & LangGraph | Tushar Singh',
+    description:
+      'SavageOps by Tushar Singh: 4-agent LangGraph AI SRE that catches Grafana/Loki crashes, fails over across 3 LLM providers, roasts commits, and opens PRs.',
+  },
+  jurixai: {
+    title: 'JurixAI — Indian Legal RAG & Trilingual OCR | Tushar Singh',
+    description:
+      'JurixAI by Tushar Singh: Indian legal AI grounded across 19 bare acts and 6,994 chunks with trilingual OCR for legal PDFs and section-level citations.',
+  },
+  'roadguard-ai': {
+    title: 'RoadGuard AI — Real-Time YOLOv11 Pothole AI | Tushar Singh',
+    description:
+      'RoadGuard AI by Tushar Singh: Smart India Hackathon finalist using sub-second YOLOv11 and ByteTrack on CPU to detect potholes and file repair reports.',
+  },
+  tars: {
+    title: 'TARS — Voice-First AI Billing & Retail ERP | Tushar Singh',
+    description:
+      'TARS by Tushar Singh: Gemini Live voice billing and 10-table Neon PostgreSQL ERP in Hinglish, Tanglish, and Marathi with live order validation.',
+  },
+  'cloudmask-ai': {
+    title: 'CloudMask AI — Satellite U-Net Segmentation | Tushar Singh',
+    description:
+      'CloudMask AI by Tushar Singh: 4-band Landsat 8 U-Net pipeline using near-infrared bands to separate clouds from bright snow at a 0.38% false-positive rate.',
+  },
+  wastevisor: {
+    title: 'WasteVisor — Zero-Login Vision AI Triage | Tushar Singh',
+    description:
+      'WasteVisor by Tushar Singh: zero-login Gemini Vision and Groq app that classifies household clutter for reuse, repair, resale, compost, or safe disposal.',
+  },
+  hazardlens: {
+    title: 'HazardLens — Real-Time YOLOv8 CCTV Safety | Tushar Singh',
+    description:
+      'HazardLens by Tushar Singh: Microsoft Build With Bharat 1.0 finalist running dual YOLOv8 models over MJPEG CCTV streams for live fire, smoke, and crowd alerts.',
+  },
+  'ase-antriksha': {
+    title: 'Antriksha Search Engine — Satellite CLIP RAG | Tushar Singh',
+    description:
+      'Antriksha Search Engine by Tushar Singh: ISRO hackathon RemoteCLIP and FAISS engine searching 16,000+ SAR and optical satellite images in under 100ms.',
+  },
+}
+
 export async function generateMetadata({
   params,
 }: {
@@ -45,11 +87,12 @@ export async function generateMetadata({
   const { slug } = await params
   const project = find(slug)
   if (!project) return {}
+  const seo = PROJECT_SEO[project.slug]
 
   return pageMeta({
     path: `/work/${project.slug}`,
-    title: `${project.name} — ${project.tagline}`,
-    description: project.lede,
+    title: seo?.title ?? `${project.name} — ${project.tagline}`,
+    description: seo?.description ?? project.lede,
     type: 'article',
     // its own card, from opengraph-image.tsx and twitter-image.tsx beside this file
     ownImage: true,
@@ -77,6 +120,11 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
     images: project.images?.map((src) => `${SITE_URL}${src}`),
     author: { name: profile.name, origin: SITE_URL },
   })
+  const crumbs = breadcrumbLd([
+    { name: site.workPage.home, url: SITE_URL },
+    { name: site.workPage.indexTitle, url: `${SITE_URL}/work` },
+    { name: project.name, url: `${SITE_URL}/work/${project.slug}` },
+  ])
 
   return (
     <main data-scroll-page className={`site ${siteFontVars}`}>
@@ -85,6 +133,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         * </script> cannot end the script early.
         */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(work) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(crumbs) }} />
 
       <DocBar back={back} />
 

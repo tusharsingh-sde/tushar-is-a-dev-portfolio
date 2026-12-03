@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import type { Project } from '@/content/types'
+import { imageDims } from '@/lib/site-images'
 
 /**
  * Renders the flagship cases on the landing page.
@@ -19,7 +20,6 @@ export function WorkCases({
   readMoreText: string
 }) {
   const [expanded, setExpanded] = useState(false)
-  const featured = projects.slice(0, 4)
   const rest = projects.slice(4)
 
   const toggle = () => {
@@ -34,24 +34,33 @@ export function WorkCases({
     })
   }
 
-  const renderCase = (p: Project, i: number, isExtra = false) => (
-    <article className={`case reveal${isExtra ? ' case--expanded' : ''}`} key={p.slug}>
+  const renderCase = (p: Project, i: number) => (
+    <article className={`case${i < 4 ? ' reveal' : ' case--extra'}`} key={p.slug}>
       {/*
-        aria-hidden + tabindex -1: the picture is decorative here because the "Read the
-        write-up" link below goes to the same place. Two tab stops to one destination is
-        noise for a keyboard or screen-reader user.
+        tabIndex -1: keeps one keyboard tab stop per card ("Read the write-up") while still
+        giving crawlers and image search a descriptive preview thumbnail and alt text.
       */}
       <Link
         className={`case__shot${p.images?.length ? '' : ' case__shot--none'}${['tars', 'wastevisor'].includes(p.slug) ? ' case__shot--mobile' : ''}`}
         href={`/work/${p.slug}`}
         data-case-shot
         tabIndex={-1}
-        aria-hidden
       >
-        {p.images?.length ? (
-          /* eslint-disable-next-line @next/next/no-img-element -- static asset, letterboxed into a fixed 16:10 frame */
-          <img src={p.images[0]} alt="" loading="lazy" />
-        ) : (
+        {p.images?.length ? (() => {
+          const shot = p.images[0]
+          const dims = imageDims(shot)
+          return (
+            /* eslint-disable-next-line @next/next/no-img-element -- static asset, letterboxed into a fixed 16:10 frame */
+            <img
+              src={shot}
+              alt={`${p.name} screenshot — ${p.tagline}`}
+              width={dims.width}
+              height={dims.height}
+              loading="lazy"
+              decoding="async"
+            />
+          )
+        })() : (
           <span>{p.name}</span>
         )}
       </Link>
@@ -80,13 +89,12 @@ export function WorkCases({
 
   return (
     <>
-      <div className="cases">
-        {featured.map((p, i) => renderCase(p, i))}
-        {expanded && rest.map((p, i) => renderCase(p, i + 4, true))}
+      <div className="cases" data-expanded={expanded ? '1' : '0'}>
+        {projects.map((p, i) => renderCase(p, i))}
       </div>
 
-      {rest.length > 0 && (
-        <div className="work__more-wrap">
+      <div className="work__more-wrap">
+        {rest.length > 0 && (
           <button
             type="button"
             className="work__more-btn"
@@ -113,8 +121,11 @@ export function WorkCases({
               </svg>
             </span>
           </button>
-        </div>
-      )}
+        )}
+        <Link className="work__all-link" href="/work">
+          All projects <span aria-hidden>→</span>
+        </Link>
+      </div>
     </>
   )
 }

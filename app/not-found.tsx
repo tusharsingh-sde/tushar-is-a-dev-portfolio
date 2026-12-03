@@ -6,7 +6,6 @@ import { profile } from '@/content'
 import { errors } from '@/content/errors'
 import { siteFontVars } from '@/lib/site-fonts'
 
-import './desktop.css'
 import './site.css'
 import './errors.css'
 

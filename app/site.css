@@ -409,6 +409,84 @@
 
 .site .hero__actions { display: flex; flex-wrap: wrap; gap: 0.875rem; align-items: center; }
 
+/*
+ * Hero intro runs in pure CSS (transform-only, exact power3.out curve + GSAP timings) gated on
+ * scripting + no-preference motion so it begins at first paint without waiting for JS hydration.
+ */
+@keyframes heroSlide14 {
+  from { transform: translate3d(0, 14px, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+@keyframes heroRiseLine {
+  from { transform: translate3d(0, 108%, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+@keyframes heroRiseWord {
+  from { transform: translate3d(0, 105%, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+@keyframes heroSlide18 {
+  from { transform: translate3d(0, 18px, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .site [data-intro="eyebrow"] {
+    animation: heroSlide14 0.6s cubic-bezier(0.333, 1, 0.667, 1) 0.1s both;
+  }
+  .site .name__line > span {
+    animation: heroRiseLine 0.95s cubic-bezier(0.333, 1, 0.667, 1) calc(0.15s + var(--line-i, 0) * 0.08s) both;
+  }
+  .site .word > span {
+    animation: heroRiseWord 0.7s cubic-bezier(0.333, 1, 0.667, 1) calc(0.5s + var(--word-i, 0) * 0.035s) both;
+  }
+  .site [data-intro="actions"] {
+    animation: heroSlide18 0.6s cubic-bezier(0.333, 1, 0.667, 1) 0.95s both;
+  }
+  .site [data-intro="stats"] {
+    animation: heroSlide18 0.6s cubic-bezier(0.333, 1, 0.667, 1) 1.05s both;
+  }
+}
+
+/*
+ * Hero intro runs in pure CSS (transform-only, exact power3.out curve + GSAP timings) gated on
+ * scripting + no-preference motion so it begins at first paint without waiting for JS hydration.
+ */
+@keyframes heroSlide14 {
+  from { transform: translate3d(0, 14px, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+@keyframes heroRiseLine {
+  from { transform: translate3d(0, 108%, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+@keyframes heroRiseWord {
+  from { transform: translate3d(0, 105%, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+@keyframes heroSlide18 {
+  from { transform: translate3d(0, 18px, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .site [data-intro="eyebrow"] {
+    animation: heroSlide14 0.6s cubic-bezier(0.333, 1, 0.667, 1) 0.1s both;
+  }
+  .site .name__line > span {
+    animation: heroRiseLine 0.95s cubic-bezier(0.333, 1, 0.667, 1) calc(0.15s + var(--line-i, 0) * 0.08s) both;
+  }
+  .site .word > span {
+    animation: heroRiseWord 0.7s cubic-bezier(0.333, 1, 0.667, 1) calc(0.5s + var(--word-i, 0) * 0.035s) both;
+  }
+  .site [data-intro="actions"] {
+    animation: heroSlide18 0.6s cubic-bezier(0.333, 1, 0.667, 1) 0.95s both;
+  }
+  .site [data-intro="stats"] {
+    animation: heroSlide18 0.6s cubic-bezier(0.333, 1, 0.667, 1) 1.05s both;
+  }
+}
+
 .site .cta {
   position: relative;
   display: inline-flex;
@@ -908,10 +986,34 @@
 
 .site .work__more-wrap {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   align-items: center;
+  gap: 1rem 1.5rem;
   margin-top: clamp(2rem, 5vw, 3.5rem);
   margin-bottom: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.site .work__all-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding-inline: 0.25rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  transition: transform 180ms var(--ease-out);
+}
+.site .work__all-link:hover { transform: translateX(2px); }
+
+@media (scripting: enabled) {
+  .site .cases[data-expanded='0'] .case--extra {
+    display: none;
+  }
 }
 
 .site .work__more-btn {
@@ -965,7 +1067,7 @@
   }
 }
 
-.site .case--expanded {
+.site .cases[data-expanded='1'] .case--extra {
   animation: workCaseGlide 360ms var(--ease-out) backwards;
 }
 
@@ -2338,7 +2440,8 @@ html:has(.site)::-webkit-scrollbar-thumb:hover {
  */
 @media (scripting: none) {
   .site .themepick,
-  .site .burger { display: none; }
+  .site .burger,
+  .site .work__more-btn { display: none; }
 }
 
 /* ---------- the doors into the Lab (plan PR 16), each only while the Lab is public ----------
@@ -2424,7 +2527,7 @@ html:has(.site)::-webkit-scrollbar-thumb:hover {
 .site .fromlab__secs span { color: var(--ink-subtle); font-size: 0.9375rem; white-space: nowrap; }
 .site .fromlab__all { margin-top: 1.4rem; }
 
-/* For AI agents, in the footer's row */
+/* For AI agents & Colophon, in the footer's row */
 .site .foot__agents {
   font-family: var(--font-mono);
   font-size: 0.8125rem;
@@ -2433,6 +2536,16 @@ html:has(.site)::-webkit-scrollbar-thumb:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+.site .foot__colophon {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.01em;
+  color: var(--ink-subtle);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.site .foot__colophon:hover { color: var(--ink); }
 
 @media (max-width: 900px) {
   .site .fromlab__grid { grid-template-columns: 1fr; }

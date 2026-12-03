@@ -1,4 +1,4 @@
-import { Fragment } from 'react'
+import { Fragment, type CSSProperties } from 'react'
 import Link from 'next/link'
 
 import {
@@ -21,9 +21,7 @@ import { ThemeToggle } from '@/components/site/theme-toggle'
 import { WorkCases } from '@/components/site/work-cases'
 import { labPublic } from '@/lib/lab/doors'
 import { portraitEggOn } from '@/lib/portrait-egg'
-
-/** Toggle all `/canvas` entry points on the main portfolio page. Flip to `true` to restore. */
-const SHOW_CANVAS_ENTRY = false
+import { SHOW_CANVAS_ENTRY } from '@/lib/site'
 
 /*
  * The front page, as server components.
@@ -81,20 +79,24 @@ export function Hero() {
   const { lead, emphasis, tail } = site.headline
   /* split here rather than in the client: the spans must exist in the server HTML, or the
      reveal would have nothing to animate until hydration and the line would jump */
+  let wordIndex = 0
   const words = (s: string) =>
-    s.split(' ').map((w, i) => (
-      /*
-       * The trailing {' '} is load-bearing. Mapping to bare spans emits them with no text node
-       * between, so the words render as "Full-stackengineerbuilding" — JSX does not preserve
-       * whitespace across an array, and `.word` is inline-block so nothing collapses back in.
-       * A real space keeps copy-paste and text selection correct too.
-       */
-      <Fragment key={`${w}-${i}`}>
-        <span className="word">
-          <span>{w}</span>
-        </span>{' '}
-      </Fragment>
-    ))
+    s.split(' ').map((w, i) => {
+      const idx = wordIndex++
+      return (
+        /*
+         * The trailing {' '} is load-bearing. Mapping to bare spans emits them with no text node
+         * between, so the words render as "Full-stackengineerbuilding" — JSX does not preserve
+         * whitespace across an array, and `.word` is inline-block so nothing collapses back in.
+         * A real space keeps copy-paste and text selection correct too.
+         */
+        <Fragment key={`${w}-${i}`}>
+          <span className="word">
+            <span style={{ '--word-i': idx } as CSSProperties}>{w}</span>
+          </span>{' '}
+        </Fragment>
+      )
+    })
 
   return (
     <section className="hero" data-hero>
@@ -116,9 +118,9 @@ export function Hero() {
         </p>
 
         <h1 className="name">
-          {profile.name.split(' ').map((line) => (
+          {profile.name.split(' ').map((line, i) => (
             <span className="name__line" key={line}>
-              <span>{line}</span>
+              <span style={{ '--line-i': i } as CSSProperties}>{line}</span>
             </span>
           ))}
         </h1>
@@ -222,7 +224,7 @@ export function Skills() {
                       A tool with no logo gets its name alone — no stand-in.
                     */}
                     {/* eslint-disable-next-line @next/next/no-img-element -- tiny fixed-size logo */}
-                    {tool.logo ? <img src={tool.logo} alt="" width={30} height={30} /> : null}
+                    {tool.logo ? <img src={tool.logo} alt="" width={30} height={30} loading="lazy" decoding="async" /> : null}
                     {tool.name}
                   </span>
                 ))}
@@ -434,6 +436,9 @@ export function Foot() {
           </a>{' '}
           for the open-source template — the canvas is his, the chaos (and projects) are all mine.
         </span>
+        <Link className="foot__colophon" href="/colophon">
+          Colophon
+        </Link>
         {labPublic ? (
           /* a full page load into the Lab's own pages, like every door to them */
           <a className="foot__agents" href="/agents">

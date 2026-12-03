@@ -2,6 +2,7 @@
 
 import { useCallback, useRef, useState } from 'react'
 
+import { imageDims } from '@/lib/site-images'
 import { prefersReducedMotion } from '@/lib/site-motion'
 
 /**
@@ -51,17 +52,22 @@ export function Shots({
   return (
     <div className={`shots${mobile ? ' shots--mobile' : ''}`}>
       <div className="shots__track" ref={track} onScroll={onScroll}>
-        {images.map((src, i) => (
-          <div className="shots__slide" key={src}>
-            {/* eslint-disable-next-line @next/next/no-img-element -- static asset, fitted into a fixed frame */}
-            <img
-              src={src}
-              alt={many ? `${alt} — ${i + 1} of ${images.length}` : alt}
-              loading={i === 0 ? 'eager' : 'lazy'}
-              decoding="async"
-            />
-          </div>
-        ))}
+        {images.map((src, i) => {
+          const dims = imageDims(src)
+          return (
+            <div className="shots__slide" key={src}>
+              {/* eslint-disable-next-line @next/next/no-img-element -- static asset, fitted into a fixed frame */}
+              <img
+                src={src}
+                alt={many ? `${alt} — ${i + 1} of ${images.length}` : alt}
+                width={dims.width}
+                height={dims.height}
+                loading={i === 0 ? 'eager' : 'lazy'}
+                decoding="async"
+              />
+            </div>
+          )
+        })}
       </div>
 
       {many ? (

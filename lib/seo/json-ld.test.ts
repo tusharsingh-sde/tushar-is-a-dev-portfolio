@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 
-import { articleLd, itemListLd, jsonLd, personLd, projectLd } from './json-ld.ts'
+import { articleLd, breadcrumbLd, itemListLd, jsonLd, personLd, projectLd, websiteLd } from './json-ld.ts'
 
 const origin = 'https://example.test'
 const owner = { name: 'A Person', origin }
@@ -54,5 +54,19 @@ test('itemListLd numbers from 1, in the given order', () => {
   assert.deepEqual(
     (l.itemListElement as { position: number; name: string }[]).map((x) => [x.position, x.name]),
     [[1, 'a'], [2, 'b']],
+  )
+})
+
+test('websiteLd and breadcrumbLd shape site and hierarchy cleanly', () => {
+  const w = rec(websiteLd({ name: 'Site', url: origin, description: 'Desc', author: owner }))
+  assert.equal(w['@type'], 'WebSite')
+  assert.equal(w['@id'], `${origin}/#website`)
+  assert.deepEqual(w.publisher, { '@type': 'Person', '@id': `${origin}/#person`, name: 'A Person', url: origin })
+
+  const b = rec(breadcrumbLd([{ name: 'Home', url: origin }, { name: 'Work', url: `${origin}/work` }]))
+  assert.equal(b['@type'], 'BreadcrumbList')
+  assert.deepEqual(
+    (b.itemListElement as { position: number; name: string; item: string }[]).map((x) => [x.position, x.name, x.item]),
+    [[1, 'Home', origin], [2, 'Work', `${origin}/work`]],
   )
 })

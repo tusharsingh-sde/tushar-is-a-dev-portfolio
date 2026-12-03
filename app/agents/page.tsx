@@ -1,12 +1,10 @@
 import type { Metadata } from 'next'
 
 import { ProsePage } from '@/components/site/prose-page'
-import { profile } from '@/content'
 import { getLab } from '@/lib/lab/content'
 import { pageHead } from '@/lib/lab/pages'
 import { pageMeta } from '@/lib/seo/meta'
 
-import '../desktop.css'
 import '../site.css'
 import '../prose.css'
 
@@ -18,7 +16,12 @@ import '../prose.css'
 
 const head = pageHead('agents', getLab().copy)
 
-export const metadata: Metadata = pageMeta({ path: head.path, title: `${head.title} — ${profile.name}`, description: head.lede })
+export const metadata: Metadata = pageMeta({
+  path: head.path,
+  title: 'For AI Agents, llms.txt & Markdown API — Tushar Singh',
+  description:
+    'Machine-readable index for Tushar Singh portfolio: llms.txt, llms-full.txt, RSS feed.xml, and plain Markdown (.md) mirrors of every engineering case study.',
+})
 
 export default function AgentsPage() {
   return <ProsePage name="agents" />

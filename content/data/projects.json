@@ -27,10 +27,10 @@
       "Docker"
     ],
     "images": [
-      "/work/savageops-1.jpeg",
-      "/work/savageops-2.jpeg",
-      "/work/savageops-3.jpeg",
-      "/work/savageops-4.jpeg"
+      "/work/savageops-1.webp",
+      "/work/savageops-2.webp",
+      "/work/savageops-3.webp",
+      "/work/savageops-4.webp"
     ],
     "links": [
       {
@@ -68,9 +68,9 @@
       "Vercel"
     ],
     "images": [
-      "/work/jurixai-1.png",
-      "/work/jurixai-2.png",
-      "/work/jurixai-3.png"
+      "/work/jurixai-1.webp",
+      "/work/jurixai-2.webp",
+      "/work/jurixai-3.webp"
     ],
     "links": [
       {
@@ -109,10 +109,10 @@
       "Azure Container Apps"
     ],
     "images": [
-      "/work/roadguard-ai-1.jpeg",
-      "/work/roadguard-ai-2.png",
-      "/work/roadguard-ai-3.jpeg",
-      "/work/roadguard-ai-4.png"
+      "/work/roadguard-ai-1.webp",
+      "/work/roadguard-ai-2.webp",
+      "/work/roadguard-ai-3.webp",
+      "/work/roadguard-ai-4.webp"
     ],
     "links": [
       {
@@ -155,9 +155,9 @@
       "Vercel"
     ],
     "images": [
-      "/work/tars-1.png",
-      "/work/tars-2.png",
-      "/work/tars-3.png"
+      "/work/tars-1.webp",
+      "/work/tars-2.webp",
+      "/work/tars-3.webp"
     ],
     "links": [
       {
@@ -197,10 +197,10 @@
       "Vercel"
     ],
     "images": [
-      "/work/cloudmask-ai-1.png",
-      "/work/cloudmask-ai-2.png",
-      "/work/cloudmask-ai-3.png",
-      "/work/cloudmask-ai-4.png"
+      "/work/cloudmask-ai-1.webp",
+      "/work/cloudmask-ai-2.webp",
+      "/work/cloudmask-ai-3.webp",
+      "/work/cloudmask-ai-4.webp"
     ],
     "links": [
       {
@@ -239,10 +239,10 @@
       "Azure Container Apps"
     ],
     "images": [
-      "/work/wastevisor-1.png",
-      "/work/wastevisor-2.png",
-      "/work/wastevisor-3.png",
-      "/work/wastevisor-4.png"
+      "/work/wastevisor-1.webp",
+      "/work/wastevisor-2.webp",
+      "/work/wastevisor-3.webp",
+      "/work/wastevisor-4.webp"
     ],
     "links": [
       {
@@ -283,9 +283,9 @@
       "Pytest"
     ],
     "images": [
-      "/work/hazardlens-1.jpg",
-      "/work/hazardlens-2.png",
-      "/work/hazardlens-3.png"
+      "/work/hazardlens-1.webp",
+      "/work/hazardlens-2.webp",
+      "/work/hazardlens-3.webp"
     ],
     "links": [
       {

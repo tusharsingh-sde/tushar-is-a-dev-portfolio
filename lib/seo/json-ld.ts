@@ -1,4 +1,4 @@
-import type { Article, CreativeWork, ItemList, Person, WithContext } from 'schema-dts'
+import type { Article, BreadcrumbList, CreativeWork, ItemList, Person, WebSite, WithContext } from 'schema-dts'
 
 /**
  * Structured data, typed by `schema-dts` (types only: nothing of it reaches a bundle).
@@ -94,6 +94,33 @@ export function projectLd(p: ProjectInput): WithContext<CreativeWork> {
     keywords: p.stack.join(', '),
     ...(p.images?.length ? { image: [...p.images] } : {}),
     ...(p.award ? { award: p.award } : {}),
+  }
+}
+
+/** The website itself, for `/`. Links back to the owner's Person `@id`. */
+export function websiteLd(w: { name: string; url: string; description?: string; author?: { name: string; origin: string } }): WithContext<WebSite> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${w.url}/#website`,
+    name: w.name,
+    url: w.url,
+    ...(w.description ? { description: w.description } : {}),
+    ...(w.author ? { publisher: author(w.author.name, w.author.origin) } : {}),
+  }
+}
+
+/** Hierarchical trail of ListItems for multi-level pages. */
+export function breadcrumbLd(items: readonly { name: string; url: string }[]): WithContext<BreadcrumbList> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((it, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: it.name,
+      item: it.url,
+    })),
   }
 }
 

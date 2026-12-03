@@ -1,12 +1,10 @@
 import type { Metadata } from 'next'
 
 import { ProsePage } from '@/components/site/prose-page'
-import { profile } from '@/content'
 import { getLab } from '@/lib/lab/content'
 import { pageHead } from '@/lib/lab/pages'
 import { pageMeta } from '@/lib/seo/meta'
 
-import '../desktop.css'
 import '../site.css'
 import '../prose.css'
 
@@ -19,7 +17,12 @@ import '../prose.css'
 
 const head = pageHead('colophon', getLab().copy)
 
-export const metadata: Metadata = pageMeta({ path: head.path, title: `${head.title} — ${profile.name}`, description: head.lede })
+export const metadata: Metadata = pageMeta({
+  path: head.path,
+  title: 'Colophon & Engineering Credits — Tushar Singh',
+  description:
+    'Typography, open-source stack, build credits, analytics policy, and citation guide for Tushar Singh portfolio, crafted with Next.js and Space Grotesk.',
+})
 
 export default function ColophonPage() {
   return <ProsePage name="colophon" />

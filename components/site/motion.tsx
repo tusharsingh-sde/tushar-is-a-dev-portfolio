@@ -235,18 +235,13 @@ export function SiteMotion({ children }: { children: ReactNode }) {
       mm.add(SITE_MEDIA, (ctx) => {
         if (ctx.conditions?.reduce) return
 
-        /* hero intro */
+        /*
+         * Hero typography/eyebrow/actions intro lives in CSS @keyframes (`app/site.css`) so it
+         * starts at first paint without waiting for JS hydration and never plays twice. Only the
+         * background grid fade and optional stat count-ups run here.
+         */
         const intro = gsap.timeline({ defaults: { ease: 'power3.out' } })
-        intro
-          .from('[data-hero-grid]', { autoAlpha: 0, duration: 1.1 }, 0)
-          .from('[data-intro="eyebrow"]', { y: 14, autoAlpha: 0, duration: 0.6 }, 0.1)
-          /* the clip is on .name__line; the child moves, so letters rise out of nothing */
-          .from('.name__line > span', { yPercent: 108, duration: 0.95, stagger: 0.08 }, 0.15)
-          .from('.word > span', { yPercent: 105, duration: 0.7, stagger: 0.035 }, 0.5)
-          .from('[data-intro="actions"]', { y: 18, autoAlpha: 0, duration: 0.6 }, 0.95)
-        // the stat strip only renders when /edit has numbers in it
-        if (document.querySelector('[data-intro="stats"]'))
-          intro.from('[data-intro="stats"]', { y: 18, autoAlpha: 0, duration: 0.6 }, 1.05)
+        intro.from('[data-hero-grid]', { autoAlpha: 0, duration: 1.1 }, 0)
 
         gsap.utils.toArray<HTMLElement>('[data-count]').forEach((el) => {
           const end = parseFloat(el.dataset.count!)

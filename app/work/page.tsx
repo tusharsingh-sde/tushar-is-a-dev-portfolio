@@ -2,13 +2,12 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 
 import { DocBar, DocFoot } from '@/components/site/doc'
-import { profile, projects, site } from '@/content'
-import { itemListLd, jsonLd } from '@/lib/seo/json-ld'
+import { projects, site } from '@/content'
+import { breadcrumbLd, itemListLd, jsonLd } from '@/lib/seo/json-ld'
 import { pageMeta } from '@/lib/seo/meta'
 import { SITE_URL } from '@/lib/site'
 import { siteFontVars } from '@/lib/site-fonts'
 
-import '../desktop.css'
 import '../site.css'
 
 /*
@@ -24,8 +23,9 @@ import '../site.css'
 
 export const metadata: Metadata = pageMeta({
   path: '/work',
-  title: `${site.workPage.indexTitle} — ${profile.name}`,
-  description: site.workPage.indexLede,
+  title: 'Projects & Systems — Tushar Singh | AI, RAG & Vision',
+  description:
+    'Engineering case studies by Tushar Singh: SavageOps, JurixAI, RoadGuard AI, TARS, CloudMask AI, WasteVisor, HazardLens, and Antriksha Search Engine.',
 })
 
 export default function WorkIndex() {
@@ -33,12 +33,20 @@ export default function WorkIndex() {
   const back = { href: '/#work', label: site.nav.work }
 
   const list = itemListLd(sorted.map((p) => ({ name: p.name, url: `${SITE_URL}/work/${p.slug}` })))
+  const crumbs = breadcrumbLd([
+    { name: site.workPage.home, url: SITE_URL },
+    { name: site.workPage.indexTitle, url: `${SITE_URL}/work` },
+  ])
 
   return (
     <main data-scroll-page className={`site ${siteFontVars}`}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLd(list) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLd(crumbs) }}
       />
 
       <DocBar back={back} />

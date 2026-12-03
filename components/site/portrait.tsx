@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState } from 'react'
 
 import type { site } from '@/content'
+import { imageDims } from '@/lib/site-images'
 
 /** Where the photo comes from: a POST carrying the answer, answered with the image itself, or a 404. */
 const PHOTO_ROUTE = '/api/portrait-egg'
@@ -122,7 +123,14 @@ export function Portrait({ src, alt, pending, armed, egg }: PortraitProps) {
         {/* pointer-only by design: a decorative photo should not be in the tab order */}
         <div className="portrait__face portrait__face--front" onClick={onTap}>
           {/* eslint-disable-next-line @next/next/no-img-element -- static asset, fixed 4:5 frame */}
-          <img src={src} alt={alt} />
+          <img
+            src={src}
+            alt={alt}
+            width={imageDims(src, { width: 800, height: 1066 }).width}
+            height={imageDims(src, { width: 800, height: 1066 }).height}
+            loading="lazy"
+            decoding="async"
+          />
         </div>
 
         {armed ? (

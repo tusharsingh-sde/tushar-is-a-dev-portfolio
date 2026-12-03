@@ -97,7 +97,7 @@
       },
       {
         "name": "OpenAI CLIP",
-        "logo": "/logos/openai.png"
+        "logo": "/logos/openai.webp"
       },
       {
         "name": "SentenceTransformers"

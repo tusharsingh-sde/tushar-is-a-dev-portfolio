@@ -19,11 +19,10 @@ import { VisitPing } from '@/components/desktop/visit-ping'
 import { profile } from '@/content'
 import { validateContent } from '@/content/validate'
 import { consoleHelloScript } from '@/lib/console-hello'
-import { jsonLd, personLd } from '@/lib/seo/json-ld'
+import { jsonLd, personLd, websiteLd } from '@/lib/seo/json-ld'
 import { pageMeta } from '@/lib/seo/meta'
 import { SITE_URL } from '@/lib/site'
 
-import './desktop.css'
 import './site.css'
 
 /*
@@ -40,15 +39,15 @@ import './site.css'
  */
 validateContent()
 
-/*
- * The name alone in the tab. The role belongs in the share card, where there is room for it; in a
- * tab strip it is truncated to noise long before the interesting half is reached.
- */
+const HOME_TITLE = `${profile.name} — ${profile.role.emphasis}`
+const HOME_DESC =
+  'Portfolio of Tushar Singh, CS undergrad and AI/ML backend engineer in India building SavageOps, JurixAI, RoadGuard AI, TARS, and production RAG/vision systems.'
+
 export const metadata: Metadata = pageMeta({
   path: '/',
-  title: profile.name,
-  shareTitle: `${profile.name} — ${profile.role.prefix} ${profile.role.emphasis}`,
-  description: profile.intro,
+  title: HOME_TITLE,
+  shareTitle: HOME_TITLE,
+  description: HOME_DESC,
   type: 'profile',
 })
 
@@ -57,10 +56,17 @@ const person = personLd({
   name: profile.name,
   url: SITE_URL,
   jobTitle: `${profile.role.prefix} ${profile.role.emphasis}`,
-  description: profile.intro,
+  description: HOME_DESC,
   image: profile.portrait ? `${SITE_URL}${profile.portrait}` : undefined,
   location: profile.location,
   sameAs: profile.links.map((l) => l.href),
+})
+
+const website = websiteLd({
+  name: HOME_TITLE,
+  url: SITE_URL,
+  description: HOME_DESC,
+  author: { name: profile.name, origin: SITE_URL },
 })
 
 export default function Page() {
@@ -71,6 +77,7 @@ export default function Page() {
       <Script id="console-hello" strategy="afterInteractive" dangerouslySetInnerHTML={{ __html: consoleHelloScript }} />
       {/* jsonLd() escapes <, so no field can close the script */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(person) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(website) }} />
       {/* counts the visit, on first input — it moved here with the landing page */}
       <VisitPing />
       {/*

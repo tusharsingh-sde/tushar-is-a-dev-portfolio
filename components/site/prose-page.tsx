@@ -4,6 +4,8 @@ import type { ReactNode } from 'react'
 
 import { DocBar, DocFoot } from '@/components/site/doc'
 import { site } from '@/content'
+import { breadcrumbLd, jsonLd } from '@/lib/seo/json-ld'
+import { SITE_URL } from '@/lib/site'
 import { siteFontVars } from '@/lib/site-fonts'
 import { getLab } from '@/lib/lab/content'
 import { renderBody } from '@/lib/lab/markdown/pipeline'
@@ -114,8 +116,14 @@ export async function ProsePage({ name }: { name: PageName }) {
     components: { figure: ({ of }) => block(of as Block) },
   })
 
+  const crumbs = breadcrumbLd([
+    { name: site.workPage.home, url: SITE_URL },
+    { name: head.title, url: `${SITE_URL}${head.path}` },
+  ])
+
   return (
     <main data-scroll-page className={`site ${siteFontVars}`} data-prose-page={name}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(crumbs) }} />
       <DocBar back={home} />
 
       <article className="doc prose-page">

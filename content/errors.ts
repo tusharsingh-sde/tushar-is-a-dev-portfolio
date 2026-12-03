@@ -16,7 +16,7 @@ export const errors = {
     links: [
       { href: '/', label: 'The front page' },
       { href: '/work', label: 'All the work' },
-      { href: '/canvas', label: 'The canvas' },
+      { href: '/colophon', label: 'Colophon' },
     ],
   },
   error: {
