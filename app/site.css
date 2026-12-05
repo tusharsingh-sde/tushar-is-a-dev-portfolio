@@ -2599,7 +2599,7 @@ html:has(.site)::-webkit-scrollbar-thumb:hover {
   z-index: 1;
 }
 
-.site:not(.drawer__root)::before,
+.site:not(.drawer__root):not(.resume-modal__root)::before,
 .site .about::before,
 .site .skills::before,
 .site .work::before,
@@ -2616,20 +2616,270 @@ html:has(.site)::-webkit-scrollbar-thumb:hover {
   background-size: 180px 180px;
 }
 
-.site:not(.drawer__root)::before {
+.site:not(.drawer__root):not(.resume-modal__root)::before {
   position: fixed;
   height: 100vh;
   height: 100lvh;
 }
 
 @media print {
-  .site:not(.drawer__root)::before,
+  .site:not(.drawer__root):not(.resume-modal__root)::before,
   .site .about::before,
   .site .skills::before,
   .site .work::before,
   .site .closer::before,
   .site .foot::before {
     display: none;
+  }
+}
+
+/* ---------- resume preview modal ---------- */
+.resume-modal__root { display: contents; }
+
+html[data-resume-modal],
+html[data-resume-modal] body {
+  overflow: hidden;
+}
+
+.site .resume-modal__scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 140;
+  background: color-mix(in srgb, var(--ink) 52%, transparent);
+  backdrop-filter: blur(4px);
+}
+
+.site .resume-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  display: grid;
+  place-items: center;
+  padding: clamp(0.75rem, 2.5vw, 1.75rem);
+}
+
+@keyframes resumeModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.site .resume-modal__panel {
+  display: flex;
+  flex-direction: column;
+  width: min(1040px, 100%);
+  height: min(88svh, 920px);
+  max-height: 92dvh;
+  background: var(--surface);
+  color: var(--ink);
+  border: var(--bw) solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-hard-lg);
+  overflow: hidden;
+  overscroll-behavior: contain;
+  animation: resumeModalIn 180ms var(--ease-out);
+}
+
+.site .resume-modal__panel[data-compact='1'] {
+  width: min(460px, 100%);
+  height: auto;
+  max-height: 90dvh;
+}
+
+.site .resume-modal__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 0.75rem 1rem;
+  background: var(--canvas-base);
+  color: var(--ink);
+  border-bottom: var(--bw) solid var(--border);
+}
+
+.site .resume-modal__titlegroup {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.site .resume-modal__title {
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.site .resume-modal__file {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 32ch;
+}
+
+.site .resume-modal__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.site .resume-modal__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 38px;
+  padding: 0 0.85rem;
+  border: var(--bw) solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 2px 2px 0 0 var(--border);
+  transition: transform 160ms var(--ease-out), box-shadow 160ms var(--ease-out), background 160ms var(--ease-out);
+}
+
+.site .resume-modal__btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 0 var(--border);
+}
+
+.site .resume-modal__btn:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 0 var(--border);
+}
+
+.site .resume-modal__btn--primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.site .resume-modal__close {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: var(--bw) solid var(--border);
+  border-radius: var(--radius-chip);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: 2px 2px 0 0 var(--border);
+  transition: transform 160ms var(--ease-out), box-shadow 160ms var(--ease-out), background 160ms var(--ease-out);
+}
+
+.site .resume-modal__close:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 0 var(--border);
+  background: color-mix(in srgb, var(--ink) 8%, var(--surface));
+}
+
+.site .resume-modal__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  background: color-mix(in srgb, var(--ink) 6%, var(--canvas-base));
+}
+
+.site .resume-modal__frame {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  background: var(--surface);
+}
+
+.site .resume-modal__fallback {
+  display: grid;
+  gap: 0.85rem;
+  justify-items: start;
+  align-content: center;
+  padding: 1.5rem 1.35rem;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.site .resume-modal__badge {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  padding: 0.25rem 0.55rem;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-chip);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.site .resume-modal__fallback-title {
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--ink);
+  word-break: break-all;
+}
+
+.site .resume-modal__fallback-copy {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--ink-muted);
+  max-width: 40ch;
+}
+
+.site .resume-modal__fallback-actions {
+  display: grid;
+  gap: 0.65rem;
+  width: 100%;
+  margin-top: 0.35rem;
+}
+
+.site .resume-modal__fallback-actions .resume-modal__btn {
+  width: 100%;
+  min-height: 46px;
+  font-size: 0.9375rem;
+}
+
+@media (max-width: 768px), (pointer: coarse) {
+  .site .resume-modal__close {
+    width: 44px;
+    height: 44px;
+  }
+
+  .site .resume-modal__file {
+    max-width: 24ch;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site .resume-modal__panel {
+    animation: none;
+  }
+
+  .site .resume-modal__btn,
+  .site .resume-modal__close {
+    transition: none;
   }
 }
 

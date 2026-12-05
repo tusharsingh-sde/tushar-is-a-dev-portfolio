@@ -17,6 +17,7 @@ import { Contributions } from '@/components/site/contributions'
 import { JobCard } from '@/components/site/job-card'
 import { NavDrawer } from '@/components/site/nav-drawer'
 import { Portrait } from '@/components/site/portrait'
+import { ResumeTrigger } from '@/components/site/resume-modal'
 import { ThemeToggle } from '@/components/site/theme-toggle'
 import { WorkCases } from '@/components/site/work-cases'
 import { labPublic } from '@/lib/lab/doors'
@@ -62,10 +63,10 @@ export function Bar() {
         </nav>
         <ThemeToggle />
         {profile.resumePdf ? (
-          <a className="bar__cta" href={profile.resumePdf} download>
+          <ResumeTrigger className="bar__cta" href={profile.resumePdf}>
             <span>{site.resume.short}</span>
             <span className="long">{site.resume.long}</span>
-          </a>
+          </ResumeTrigger>
         ) : null}
         {/* phone only — the inline nav can't fit beside the mark and the controls below 820px */}
         <NavDrawer lab={labPublic} canvas={SHOW_CANVAS_ENTRY} />
@@ -378,9 +379,9 @@ export function Closer() {
                   </a>
                 ))}
               {profile.resumePdf ? (
-                <a href={profile.resumePdf} download>
-                  {site.resume.short} <span aria-hidden>↓</span>
-                </a>
+                <ResumeTrigger href={profile.resumePdf}>
+                  {site.resume.short}
+                </ResumeTrigger>
               ) : null}
             </div>
           </div>

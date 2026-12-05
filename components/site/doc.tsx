@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { Cursor } from '@/components/desktop/cursor'
 import { profile, site } from '@/content'
 
+import { ResumeTrigger } from './resume-modal'
 import { ThemeToggle } from './theme-toggle'
 
 /**
@@ -41,10 +42,10 @@ export function DocBar({ back }: { back: { href: string; label: string } }) {
       <ThemeToggle />
 
       {profile.resumePdf ? (
-        <a className="bar__cta" href={profile.resumePdf} download>
+        <ResumeTrigger className="bar__cta" href={profile.resumePdf}>
           <span>{site.resume.short}</span>
           <span className="long">{site.resume.long}</span>
-        </a>
+        </ResumeTrigger>
       ) : null}
       </header>
     </>
