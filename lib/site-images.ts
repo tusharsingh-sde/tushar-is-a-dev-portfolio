@@ -32,6 +32,11 @@ export const IMAGE_DIMS: Readonly<Record<string, ImageDims>> = {
   '/work/hazardlens-1.webp': { width: 1280, height: 686 },
   '/work/hazardlens-2.webp': { width: 1280, height: 800 },
   '/work/hazardlens-3.webp': { width: 1280, height: 682 },
+  '/work/ase-antriksha-1.webp': { width: 1917, height: 1086 },
+  '/work/ase-antriksha-2.webp': { width: 1897, height: 1027 },
+  '/work/ase-antriksha-3.webp': { width: 1896, height: 1027 },
+  '/work/ase-antriksha-4.webp': { width: 1896, height: 1028 },
+  '/work/ase-antriksha-5.webp': { width: 1901, height: 1027 },
 }
 
 export function imageDims(src: string, fallback: ImageDims = { width: 1280, height: 720 }): ImageDims {
