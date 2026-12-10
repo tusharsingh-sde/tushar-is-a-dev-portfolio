@@ -74,15 +74,35 @@ export function WorkCases({
         <p className="case__lede">{p.lede}</p>
         {p.award ? <p className="case__award">🏆 {p.award}</p> : null}
         <div className="s-chips">
-          {p.stack.slice(0, 4).map((s) => (
+          {(p.slug === 'ase-antriksha' ? p.stack : p.stack.slice(0, 4)).map((s) => (
             <span className="s-chip" key={s}>
               {s}
             </span>
           ))}
         </div>
-        <Link className="case__go" href={`/work/${p.slug}`}>
-          {readMoreText} <span aria-hidden>→</span>
-        </Link>
+        {(() => {
+          const demo =
+            p.slug === 'ase-antriksha'
+              ? p.links?.find((l) => /demo/i.test(l.label))
+              : undefined
+          return (
+            <div className="case__actions">
+              <Link className="case__go" href={`/work/${p.slug}`}>
+                {readMoreText} <span aria-hidden>→</span>
+              </Link>
+              {demo ? (
+                <a
+                  className="case__go"
+                  href={demo.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Live Demo <span aria-hidden>↗</span>
+                </a>
+              ) : null}
+            </div>
+          )
+        })()}
       </div>
     </article>
   )

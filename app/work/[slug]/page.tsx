@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 
 import { DocBar, DocFoot } from '@/components/site/doc'
 import { Shots } from '@/components/site/shots'
+import { ASE_CASE_STUDY } from '@/content/ase-case-study'
 import { buildFor } from '@/lib/lab/doors'
 import { rich } from '@/lib/rich'
 import { profile, projects, site } from '@/content'
@@ -73,9 +74,9 @@ const PROJECT_SEO: Record<string, { title: string; description: string }> = {
       'HazardLens by Tushar Singh: Microsoft Build With Bharat 1.0 finalist running dual YOLOv8 models over MJPEG CCTV streams for live fire, smoke, and crowd alerts.',
   },
   'ase-antriksha': {
-    title: 'Antriksha Search Engine — Satellite CLIP RAG | Tushar Singh',
+    title: 'Antriksha Search Engine (ASE-02) — Dual-Space SAR/Optical Retrieval | Tushar Singh',
     description:
-      'Antriksha Search Engine by Tushar Singh: ISRO hackathon RemoteCLIP and FAISS engine searching 16,000+ SAR and optical satellite images in under 100ms.',
+      'ASE-02 by Tushar Singh: Dual-space geospatial search across 31,998 SAR & Optical satellite images using Symmetric Dual ConvNeXt-Tiny, RemoteCLIP, and FAISS.',
   },
 }
 
@@ -126,6 +127,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
     { name: project.name, url: `${SITE_URL}/work/${project.slug}` },
   ])
 
+  const isAse = project.slug === ASE_CASE_STUDY.slug
+
   return (
     <main data-scroll-page className={`site ${siteFontVars}`}>
       {/*
@@ -146,23 +149,124 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         {project.award ? <p className="case__award">🏆 {project.award}</p> : null}
         <p className="doc__lede">{project.lede}</p>
 
+        {isAse ? (
+          <div className="doc__topcta">
+            <div className="doc__topactions">
+              <a
+                className="case__go"
+                href={ASE_CASE_STUDY.liveDemoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Live Demo <span aria-hidden>↗</span>
+              </a>
+              <a
+                className="case__go"
+                href={ASE_CASE_STUDY.sourceCodeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Source Code <span aria-hidden>↗</span>
+              </a>
+            </div>
+            <p className="doc__coldnote">{ASE_CASE_STUDY.coldStartNote}</p>
+          </div>
+        ) : null}
+
         {project.images?.length ? (
           <Shots
             images={project.images}
+            captions={isAse ? ASE_CASE_STUDY.captions : undefined}
             alt={`${project.name} screenshot`}
             mobile={['tars', 'wastevisor'].includes(project.slug)}
           />
         ) : null}
 
         <div className="doc__body">
-          <section>
-            <h2>{site.workPage.whatItDoes}</h2>
-            <ul className="doc__points">
-              {project.highlights.map((h, i) => (
-                <li key={i}>{rich(h)}</li>
-              ))}
-            </ul>
-          </section>
+          {isAse ? (
+            <div className="doc__sections">
+              <section>
+                <h2>{ASE_CASE_STUDY.overview.heading}</h2>
+                <p className="doc__section-lead">{ASE_CASE_STUDY.overview.lead}</p>
+                <ul className="doc__points">
+                  {ASE_CASE_STUDY.overview.points.map((pt, i) => (
+                    <li key={i}>{pt}</li>
+                  ))}
+                </ul>
+              </section>
+
+              <section>
+                <h2>{ASE_CASE_STUDY.dualSpace.heading}</h2>
+                <ul className="doc__points">
+                  {ASE_CASE_STUDY.dualSpace.points.map((pt, i) => (
+                    <li key={i}>{pt}</li>
+                  ))}
+                </ul>
+              </section>
+
+              <section>
+                <h2>{ASE_CASE_STUDY.evaluation.heading}</h2>
+                <p className="doc__section-lead">{ASE_CASE_STUDY.evaluation.splitSummary}</p>
+                <div className="doc__table-wrap">
+                  <table className="doc__table">
+                    <thead>
+                      <tr>
+                        <th scope="col">Stage / Model</th>
+                        <th scope="col">Route</th>
+                        <th scope="col">R@1</th>
+                        <th scope="col">R@10</th>
+                        <th scope="col">R@50</th>
+                        <th scope="col">MRR@50</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {ASE_CASE_STUDY.evaluation.rows.map((row) => (
+                        <tr
+                          key={`${row.stage}-${row.route}`}
+                          className={row.highlight ? 'is-best' : undefined}
+                        >
+                          <td>{row.stage}</td>
+                          <td className="doc__mono">{row.route}</td>
+                          <td className="doc__num">{row.r1}</td>
+                          <td className="doc__num">{row.r10}</td>
+                          <td className="doc__num">{row.r50}</td>
+                          <td className="doc__num">{row.mrr50}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                <p className="doc__note">{ASE_CASE_STUDY.evaluation.candidNote}</p>
+              </section>
+
+              <section>
+                <h2>{ASE_CASE_STUDY.engineering.heading}</h2>
+                <ul className="doc__points">
+                  {ASE_CASE_STUDY.engineering.points.map((pt, i) => (
+                    <li key={i}>{pt}</li>
+                  ))}
+                </ul>
+              </section>
+
+              <section>
+                <h2>{ASE_CASE_STUDY.limitations.heading}</h2>
+                <ul className="doc__points">
+                  {ASE_CASE_STUDY.limitations.points.map((pt, i) => (
+                    <li key={i}>{pt}</li>
+                  ))}
+                </ul>
+              </section>
+            </div>
+          ) : (
+            <section>
+              <h2>{site.workPage.whatItDoes}</h2>
+              <ul className="doc__points">
+                {project.highlights.map((h, i) => (
+                  <li key={i}>{rich(h)}</li>
+                ))}
+              </ul>
+            </section>
+          )}
 
           <aside className="doc__side">
             <h2>{site.workPage.builtWith}</h2>

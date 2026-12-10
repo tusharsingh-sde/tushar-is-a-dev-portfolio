@@ -93,6 +93,9 @@
         "name": "U-Net"
       },
       {
+        "name": "Dual ConvNeXt"
+      },
+      {
         "name": "RemoteCLIP"
       },
       {
@@ -168,6 +171,9 @@
       {
         "name": "Docker",
         "logo": "/logos/docker-original.svg"
+      },
+      {
+        "name": "Azure"
       },
       {
         "name": "Azure Container Apps"

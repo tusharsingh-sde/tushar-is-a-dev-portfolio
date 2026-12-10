@@ -300,27 +300,28 @@
   },
   {
     "slug": "ase-antriksha",
-    "name": "Antriksha Search Engine",
-    "tagline": "Search 16,000+ satellite images just by describing them",
+    "name": "Antriksha Search Engine (ASE-02)",
+    "tagline": "Dual-space cross-modal retrieval across 31,998 SAR & Optical satellite images",
     "year": 2026,
     "kind": "Research",
     "tag": "Award",
-    "meta": "2026 · Geospatial Search · RemoteCLIP, FAISS, PyTorch, Streamlit",
+    "meta": "2026 · Cross-Modal Geospatial Search · PyTorch, Dual ConvNeXt, RemoteCLIP, FAISS, FastAPI, Three.js, Azure",
     "award": "Round 1 Completed — ISRO Bharatiya Antariksh Hackathon 2026",
-    "lede": "Powered by RemoteCLIP and FAISS so you can dig through massive SAR and optical satellite datasets using plain English queries — or by dropping in a reference image.",
+    "lede": "Pairs frozen RemoteCLIP for natural-language search with a custom Symmetric Dual ConvNeXt-Tiny encoder for SAR ↔ Optical structural matching — backed by exact FAISS indexes, FastAPI on Azure Container Apps, and a Three.js orbital console.",
     "highlights": [
-      "Embeds queries and gallery images into a shared **512-D vector space** using RemoteCLIP (ViT-B/32) fine-tuned for remote sensing.",
-      "Sub-100ms nearest neighbor search across **16,000+ satellite images** using FAISS IndexFlatL2.",
-      "Bifurcated routing layer separating SAR and Optical indexes to **eliminate modality collapse** in cross-sensor retrieval.",
-      "Interactive Streamlit console with CSV mission report export and sub-100ms query latency."
+      "Indexes **47,997 512-D L2-normalized vectors** across **15,999 paired SAR and Optical patches** (`31,998` SEN12MS images) using two dedicated FAISS `IndexFlatIP` spaces.",
+      "Isolates semantic **Text → Optical** retrieval in frozen RemoteCLIP (`ViT-B/32`, `15,999` vectors) and **SAR ↔ Optical** structural matching in a trained Symmetric Dual ConvNeXt-Tiny (`31,998` vectors, InfoNCE).",
+      "Trained and validated on a leakage-free **26 train / 4 unseen validation scene-disjoint split**, lifting unseen `SAR → OPT` R@1 ~24× over zero-shot RemoteCLIP (`0.09% → 2.14%`, R@10 `11.35%`).",
+      "Engineered single-copy `IDSelectorArray` metadata filtering, `98.7 MB` RSS reduction (`1590.9 MB`), `2.67×` faster cold boot (`2.29s`), `900 MB` smaller Docker image (`1.25 GB` on Azure Container Apps), and **21/21 Pytest** passing."
     ],
     "stack": [
-      "RemoteCLIP",
-      "OpenAI CLIP",
-      "FAISS",
       "PyTorch",
-      "Streamlit",
-      "Python"
+      "Dual ConvNeXt",
+      "RemoteCLIP",
+      "FAISS",
+      "FastAPI",
+      "Three.js",
+      "Azure"
     ],
     "images": [
       "/work/ase-antriksha-1.webp",
@@ -331,7 +332,11 @@
     ],
     "links": [
       {
-        "label": "Repo",
+        "label": "Live Demo",
+        "href": "https://ase-antrikhsa-search-engine.vercel.app"
+      },
+      {
+        "label": "Source Code",
         "href": "https://github.com/tusharsingh-sde/ASE-Antrikhsa-Search-Engine"
       }
     ]

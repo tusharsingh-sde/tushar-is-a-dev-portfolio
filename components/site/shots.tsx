@@ -21,10 +21,12 @@ import { prefersReducedMotion } from '@/lib/site-motion'
  */
 export function Shots({
   images,
+  captions,
   alt,
   mobile = false,
 }: {
   images: readonly string[]
+  captions?: readonly string[]
   alt: string
   mobile?: boolean
 }) {
@@ -54,12 +56,13 @@ export function Shots({
       <div className="shots__track" ref={track} onScroll={onScroll}>
         {images.map((src, i) => {
           const dims = imageDims(src)
+          const caption = captions?.[i]
           return (
             <div className="shots__slide" key={src}>
               {/* eslint-disable-next-line @next/next/no-img-element -- static asset, fitted into a fixed frame */}
               <img
                 src={src}
-                alt={many ? `${alt} — ${i + 1} of ${images.length}` : alt}
+                alt={caption ?? (many ? `${alt} — ${i + 1} of ${images.length}` : alt)}
                 width={dims.width}
                 height={dims.height}
                 loading={i === 0 ? 'eager' : 'lazy'}
@@ -69,6 +72,12 @@ export function Shots({
           )
         })}
       </div>
+
+      {captions?.[index] ? (
+        <p className="shots__caption" aria-live="polite">
+          {captions[index]}
+        </p>
+      ) : null}
 
       {many ? (
         <div className="shots__bar">

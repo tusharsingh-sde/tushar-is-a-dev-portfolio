@@ -28,7 +28,7 @@
     "kind": "built",
     "title": "Bharatiya Antariksh Hackathon 2026",
     "meta": "ISRO Milestone — Round 1 Completed",
-    "note": "Developed Antriksha Search Engine (ASE) indexing 16,000+ SAR and Optical satellite images using RemoteCLIP and bifurcated FAISS routing.",
+    "note": "Engineered ASE-02 dual-space geospatial retrieval across 31,998 SAR & Optical SEN12MS images using RemoteCLIP, Symmetric Dual ConvNeXt-Tiny, and exact FAISS IndexFlatIP.",
     "when": "2026"
   },
   {
