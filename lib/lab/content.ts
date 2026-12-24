@@ -151,8 +151,8 @@ export function loadSet(name: SetName, { root = ROOT, fixture = false }: { root?
     for (const e of part.entries) {
       const rel = path.posix.join(part.paths.bodies, bodyPath(e, byId))
       bodyFiles[e.id] = rel
-      const f = path.join(root, rel)
-      if (fs.existsSync(f)) bodies[e.id] = fs.readFileSync(f, 'utf8')
+      const f = path.join(/*turbopackIgnore: true*/ root, rel)
+      if (fs.existsSync(/*turbopackIgnore: true*/ f)) bodies[e.id] = fs.readFileSync(/*turbopackIgnore: true*/ f, 'utf8')
     }
   }
   return { name, lab, bodies, bodyFiles }

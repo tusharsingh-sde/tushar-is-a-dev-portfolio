@@ -82,7 +82,7 @@ export function WorkCases({
         </div>
         {(() => {
           const demo =
-            p.slug === 'ase-antriksha'
+            ['ase-antriksha', 'jurixai'].includes(p.slug)
               ? p.links?.find((l) => /demo/i.test(l.label))
               : undefined
           return (

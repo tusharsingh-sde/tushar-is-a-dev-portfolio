@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import { DocBar, DocFoot } from '@/components/site/doc'
 import { Shots } from '@/components/site/shots'
 import { ASE_CASE_STUDY } from '@/content/ase-case-study'
+import { WORK_EXTRAS } from '@/content/work-extras'
 import { buildFor } from '@/lib/lab/doors'
 import { rich } from '@/lib/rich'
 import { profile, projects, site } from '@/content'
@@ -46,7 +47,7 @@ const PROJECT_SEO: Record<string, { title: string; description: string }> = {
   jurixai: {
     title: 'JurixAI — Indian Legal RAG & Trilingual OCR | Tushar Singh',
     description:
-      'JurixAI by Tushar Singh: Indian legal AI grounded across 19 bare acts and 6,994 chunks with trilingual OCR for legal PDFs and section-level citations.',
+      'JurixAI by Tushar Singh: Indian legal AI grounded across 19 bare acts and 6,994 chunks with streaming 30 MB PDF review, dual-engine OCR, and section citations.',
   },
   'roadguard-ai': {
     title: 'RoadGuard AI — Real-Time YOLOv11 Pothole AI | Tushar Singh',
@@ -128,6 +129,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   ])
 
   const isAse = project.slug === ASE_CASE_STUDY.slug
+  const extras = WORK_EXTRAS[project.slug]
   const demoLink = project.links?.find((l) => /demo/i.test(l.label))
   const repoLink = project.links?.find((l) => /repo|source|github/i.test(l.label))
   const extraLinks = project.links?.filter((l) => l !== demoLink && l !== repoLink) ?? []
@@ -205,14 +207,14 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                 </a>
               ))}
             </div>
-            {isAse ? <p className="doc__coldnote">{ASE_CASE_STUDY.coldStartNote}</p> : null}
+            {extras?.runtimeNote ? <p className="doc__coldnote">{extras.runtimeNote}</p> : null}
           </div>
         ) : null}
 
         {project.images?.length ? (
           <Shots
             images={project.images}
-            captions={isAse ? ASE_CASE_STUDY.captions : undefined}
+            captions={extras?.captions}
             alt={`${project.name} screenshot`}
             mobile={['tars', 'wastevisor'].includes(project.slug)}
           />

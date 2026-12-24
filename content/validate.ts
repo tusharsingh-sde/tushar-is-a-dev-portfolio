@@ -29,9 +29,20 @@ let done = false
 export function validateContent(): void {
   if (done) return
   done = true
+  // Content is validated at `next build` and in dev; avoid crashing standalone/serverless ISR if
+  // `public/` or source assets are excluded from runtime tracing once dynamic tracing is ignored.
+  if (
+    process.env.NODE_ENV === 'production' &&
+    process.env.NEXT_PHASE !== 'phase-production-build' &&
+    !existsSync(path.join(/*turbopackIgnore: true*/ process.cwd(), 'public'))
+  ) {
+    return
+  }
   const errors: string[] = []
 
-  const { issues, warnings } = validateAll(readContentSet(process.cwd()), (p) => existsSync(path.join(process.cwd(), repoPathOf(p))))
+  const { issues, warnings } = validateAll(readContentSet(process.cwd()), (p) =>
+    existsSync(path.join(/*turbopackIgnore: true*/ process.cwd(), repoPathOf(p))),
+  )
   for (const { path: at, message, file } of issues) errors.push(`${file ?? 'content/data'}: ${at}: ${message}`)
   // a warning (a real link with no unfurl yet) is printed and never fails the build
   for (const w of warnings) console.warn(`Lab content warning: ${w.file}: ${w.path}: ${w.message}`)

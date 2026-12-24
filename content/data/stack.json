@@ -109,6 +109,9 @@
         "name": "OpenCV"
       },
       {
+        "name": "pypdfium2"
+      },
+      {
         "name": "Tesseract OCR"
       },
       {
