@@ -19,6 +19,9 @@
 
   --accent: #facc00;
   --accent-ink: #161616;
+  --gh-btn-bg: #161616;
+  --gh-btn-ink: #ffffff;
+  --gh-btn-shadow: #facc00;
 
   /*
    * Text on a per-card pastel. The card colours in content/apps.ts are each card's identity and

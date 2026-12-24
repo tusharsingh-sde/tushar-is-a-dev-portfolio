@@ -189,6 +189,9 @@ export function themeCss(): string {
         `--hair:${k.hair}`,
         `--mark:${k.mark}`,
         `--grain-opacity:${dark ? '0.025' : '0.035'}`,
+        `--gh-btn-bg:${dark ? `color-mix(in srgb, ${k.surface} 78%, ${k.ink})` : k.ink}`,
+        `--gh-btn-ink:${dark ? '#FFFFFF' : k.surface}`,
+        `--gh-btn-shadow:${dark ? k.border : k.accent}`,
       ].join(';') +
       `}`,
     )
