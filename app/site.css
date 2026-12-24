@@ -1842,7 +1842,11 @@
  * so the space is reserved before anything decodes and later slides letterbox into it instead of
  * being cropped. Same rule the canvas uses for a project's image set.
  */
-.site .shots { margin-top: clamp(2.5rem, 7vh, 4rem); }
+.site .shots {
+  margin-top: clamp(2.5rem, 7vh, 4rem);
+  min-width: 0;
+  max-width: 100%;
+}
 .site .shots--mobile {
   max-width: 340px;
   margin-inline: auto;
@@ -1854,9 +1858,12 @@
   height: 100%;
 }
 .site .shots__track {
+  position: relative;
   display: flex;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  overscroll-behavior-x: contain;
   scrollbar-width: none;
   border: var(--bw) solid var(--border);
   border-radius: var(--radius-card);
@@ -1872,6 +1879,13 @@
    * is (1.78–1.83 wide). The images fit inside it and are never cropped.
    */
   aspect-ratio: 16 / 9;
+}
+.site .shots--many .shots__track {
+  cursor: grab;
+}
+.site .shots--many .shots__track[data-dragging='1'] {
+  cursor: grabbing;
+  user-select: none;
 }
 .site .shots__track::-webkit-scrollbar { display: none; }
 
@@ -1913,6 +1927,7 @@
 .site .shots__bar {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 0.75rem;
   margin-top: 1rem;
 }
@@ -1933,35 +1948,68 @@
   color: var(--ink);
   font: inherit;
   cursor: pointer;
-  transition: background 180ms var(--ease-out), transform 180ms var(--ease-out);
+  box-shadow: 2px 2px 0 0 var(--border);
+  transition: background 180ms var(--ease-out), transform 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
 }
-.site .shots__bar > button:hover:not(:disabled) { background: var(--accent); transform: translateY(-1px); }
-.site .shots__bar > button:disabled { opacity: 0.35; cursor: default; }
+.site .shots__bar > button:hover:not(:disabled) {
+  background: var(--accent);
+  color: var(--accent-ink);
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 0 var(--border);
+}
+.site .shots__bar > button:disabled {
+  opacity: 0.35;
+  cursor: default;
+  box-shadow: none;
+}
 
-.site .shots__dots { display: flex; gap: 0.4rem; margin-right: auto; }
+.site .shots__dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-width: 0;
+  gap: 0.25rem;
+}
 .site .shots__dot {
-  width: 9px;
-  height: 9px;
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  min-width: 28px;
+  height: 28px;
   padding: 0;
-  border-radius: 50%;
-  border: 1.5px solid var(--border);
+  border: 0;
   background: transparent;
   cursor: pointer;
-  transition: background 200ms var(--ease-out), transform 200ms var(--ease-out);
 }
-.site .shots__dot[aria-current='true'] { background: var(--accent); transform: scale(1.25); }
-.site .shots__count {
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  letter-spacing: 0.03em;
-  color: var(--ink-subtle);
-  font-variant-numeric: tabular-nums;
+.site .shots__dot::before {
+  content: '';
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  border: 1.5px solid var(--border);
+  background: transparent;
+  transition: width 220ms ease, background-color 220ms ease, box-shadow 220ms ease;
+}
+.site .shots__dot:hover::before {
+  background: color-mix(in srgb, var(--ink) 16%, transparent);
+}
+.site .shots__dot[aria-current='true']::before {
+  width: 26px;
+  height: 10px;
+  background: var(--accent);
+  border: 1.5px solid var(--border);
+  box-shadow: 2px 2px 0 0 var(--border);
 }
 
 @media (max-width: 700px) {
   .site .shots__bar > button { width: 44px; height: 44px; }
-  .site .shots__dots { display: none; }
-  .site .shots__count { margin-right: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site .shots__track { scroll-behavior: auto; }
+  .site .shots__dot::before { transition: none; }
 }
 
 .site .doc__topcta {
@@ -2302,6 +2350,40 @@
   }
   .site .shots {
     margin-top: 0.95rem;
+  }
+  .site .shots--many .shots__track {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    aspect-ratio: auto;
+    gap: 12px;
+    padding-bottom: 8px;
+    padding-right: 4px;
+    scroll-padding-inline-start: 0;
+  }
+  .site .shots--many .shots__slide {
+    flex: 0 0 88%;
+    scroll-snap-align: start;
+    aspect-ratio: 16 / 9;
+    border: var(--bw) solid var(--border);
+    border-radius: var(--radius-card);
+    background: var(--surface);
+    box-shadow: var(--shadow-hard);
+    padding: 0.45rem;
+  }
+  .site .shots--mobile.shots--many .shots__track {
+    aspect-ratio: auto;
+  }
+  .site .shots--mobile.shots--many .shots__slide {
+    aspect-ratio: 9 / 16;
+    height: auto;
+  }
+  .site .shots--many .shots__caption {
+    margin-top: 0.55rem;
+  }
+  .site .shots__bar {
+    margin-top: 0.8rem;
   }
 }
 
