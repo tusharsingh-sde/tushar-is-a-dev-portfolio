@@ -192,6 +192,10 @@ export function themeCss(): string {
         `--gh-btn-bg:${dark ? `color-mix(in srgb, ${k.surface} 78%, ${k.ink})` : k.ink}`,
         `--gh-btn-ink:${dark ? '#FFFFFF' : k.surface}`,
         `--gh-btn-shadow:${dark ? k.border : k.accent}`,
+        `--case-sec-bg:${id === 'cream' ? '#E6E1D6' : dark ? `color-mix(in srgb, ${k.ink} 16%, ${k.surface})` : `color-mix(in srgb, ${k.ink} 8%, ${k.canvas})`}`,
+        `--chip-bg:${id === 'cream' ? '#ECE8DF' : dark ? `color-mix(in srgb, ${k.ink} 11%, ${k.surface})` : `color-mix(in srgb, ${k.ink} 5%, ${k.canvas})`}`,
+        `--chip-border:${dark ? `color-mix(in srgb, ${k.ink} 28%, transparent)` : `color-mix(in srgb, ${k.ink} 34%, transparent)`}`,
+        `--chip-ink:${dark ? `color-mix(in srgb, ${k.ink} 92%, transparent)` : `color-mix(in srgb, ${k.ink} 90%, transparent)`}`,
       ].join(';') +
       `}`,
     )

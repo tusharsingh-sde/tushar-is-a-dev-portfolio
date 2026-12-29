@@ -81,25 +81,34 @@ export function WorkCases({
           ))}
         </div>
         {(() => {
-          const demo =
-            ['ase-antriksha', 'jurixai'].includes(p.slug)
-              ? p.links?.find((l) => /demo/i.test(l.label))
-              : undefined
+          const demo = p.links?.find((l) => /demo/i.test(l.label))
           return (
             <div className="case__actions">
-              <Link className="case__go" href={`/work/${p.slug}`}>
-                {readMoreText} <span aria-hidden>→</span>
-              </Link>
               {demo ? (
-                <a
-                  className="case__go"
-                  href={demo.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <>
+                  <a
+                    className="case__go case__go--primary"
+                    href={demo.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Live Demo <span aria-hidden>↗</span>
+                  </a>
+                  <Link
+                    className="case__go case__go--secondary"
+                    href={`/work/${p.slug}`}
+                  >
+                    {readMoreText} <span aria-hidden>→</span>
+                  </Link>
+                </>
+              ) : (
+                <Link
+                  className="case__go case__go--primary"
+                  href={`/work/${p.slug}`}
                 >
-                  Live Demo <span aria-hidden>↗</span>
-                </a>
-              ) : null}
+                  {readMoreText} <span aria-hidden>→</span>
+                </Link>
+              )}
             </div>
           )
         })()}
