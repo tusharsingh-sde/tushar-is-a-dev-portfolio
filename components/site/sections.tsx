@@ -14,6 +14,7 @@ import {
 import { CloserEmail } from '@/components/site/closer-email'
 import { ContactForm } from '@/components/site/contact-form'
 import { Contributions } from '@/components/site/contributions'
+import { FileTextIcon, GitHubIcon, LinkedInIcon } from '@/components/site/icons'
 import { JobCard } from '@/components/site/job-card'
 import { NavDrawer } from '@/components/site/nav-drawer'
 import { Portrait } from '@/components/site/portrait'
@@ -373,14 +374,47 @@ export function Closer() {
             <div className="closer__links">
               {profile.links
                 .filter((l) => l.href.startsWith('http'))
-                .map((l) => (
-                  <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer">
-                    {l.label} <span aria-hidden>↗</span>
-                  </a>
-                ))}
+                .map((l) => {
+                  if (/github/i.test(l.label)) {
+                    return (
+                      <a
+                        key={l.label}
+                        className="closer__icon"
+                        href={l.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="GitHub profile"
+                        title="GitHub"
+                      >
+                        <GitHubIcon size={22} />
+                      </a>
+                    )
+                  }
+                  if (/linkedin/i.test(l.label)) {
+                    return (
+                      <a
+                        key={l.label}
+                        className="closer__icon"
+                        href={l.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="LinkedIn profile"
+                        title="LinkedIn"
+                      >
+                        <LinkedInIcon size={20} />
+                      </a>
+                    )
+                  }
+                  return (
+                    <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer">
+                      {l.label} <span aria-hidden>↗</span>
+                    </a>
+                  )
+                })}
               {profile.resumePdf ? (
-                <ResumeTrigger href={profile.resumePdf}>
-                  {site.resume.short}
+                <ResumeTrigger className="closer__resume" href={profile.resumePdf}>
+                  <span>{site.resume.short}</span>
+                  <FileTextIcon size={16} />
                 </ResumeTrigger>
               ) : null}
             </div>
@@ -405,6 +439,8 @@ export function Closer() {
             </div>
           </div>
         ) : null}
+
+        <p className="closer__signoff">{site.footer.note}</p>
       </div>
     </section>
   )
@@ -425,28 +461,37 @@ export function Foot() {
       </a>
 
       <footer className="foot">
-      <div className="wrap">
-        <span>
-          {profile.name} · {profile.location}
-        </span>
-        <span>{site.footer.note}</span>
-        <span className="foot__credit">
-          Shoutout to{' '}
-          <a href="https://aahil-khan.xyz" target="_blank" rel="noopener noreferrer">
-            Aahil Khan
-          </a>{' '}
-          for the open-source template — the canvas is his, the chaos (and projects) are all mine.
-        </span>
-        <Link className="foot__colophon" href="/colophon">
-          Colophon
-        </Link>
-        {labPublic ? (
-          /* a full page load into the Lab's own pages, like every door to them */
-          <a className="foot__agents" href="/agents">
-            {site.footer.agents}
-          </a>
-        ) : null}
-      </div>
+        <div className="wrap">
+          <span className="foot__meta">
+            {profile.name} · {profile.location}
+          </span>
+          <div className="foot__row">
+            <span className="foot__credit">
+              Shoutout to{' '}
+              <a href="https://aahil-khan.xyz" target="_blank" rel="noopener noreferrer">
+                Aahil Khan
+              </a>{' '}
+              for the open-source template — the canvas is his, the chaos (and projects) are all mine.
+            </span>
+            <span className="foot__sep" aria-hidden="true">
+              ·
+            </span>
+            <Link className="foot__colophon" href="/colophon">
+              Colophon
+            </Link>
+            {labPublic ? (
+              /* a full page load into the Lab's own pages, like every door to them */
+              <>
+                <span className="foot__sep" aria-hidden="true">
+                  ·
+                </span>
+                <a className="foot__agents" href="/agents">
+                  {site.footer.agents}
+                </a>
+              </>
+            ) : null}
+          </div>
+        </div>
       </footer>
     </>
   )
